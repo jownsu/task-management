@@ -19,7 +19,7 @@ import { useReorderHabit } from "@/hooks/mutations/habit.mutation";
 import { buildHabitStats } from "@/lib/habit-stats";
 
 /* TYPES */
-import { Habit, HabitLog } from "@/types";
+import { Habit, HabitLog, HabitLogStatus } from "@/types";
 
 interface Props {
 	board_id: string;
@@ -30,7 +30,7 @@ interface Props {
 	days_count: number;
 	today_iso: string | null;
 	toggling_habit_ids: Set<string>;
-	onToggle: (habit_id: string, date: string) => void;
+	onToggle: (habit_id: string, date: string, status: HabitLogStatus | "NONE") => void;
 }
 
 /**
@@ -49,21 +49,36 @@ const HabitGrid = ({ board_id, habits, logs, year, month_num, days_count, today_
 		setOrderedHabits(habits);
 	}, [habits]);
 
-	/* logs holds the board's full history; the calendar only needs the visible month, the stats need everything. */
+	/* logs holds the board's full history; the calendar only needs the visible month, the stats need everything. DONE and SKIPPED are tracked separately — skips are neutral for stats and rendered differently. */
 	const month_prefix = `${year}-${String(month_num).padStart(2, "0")}-`;
-	const logged_set = new Set<string>();
-	const dates_by_habit = new Map<string, Set<string>>();
+	const done_set = new Set<string>();
+	const skipped_set = new Set<string>();
+	const note_by_key = new Map<string, string>();
+	const done_by_habit = new Map<string, Set<string>>();
+	const skipped_by_habit = new Map<string, Set<string>>();
 	const achieved_by_habit = new Map<string, number>();
 
-	for (const log of logs) {
-		logged_set.add(`${log.habitId}-${log.date}`);
-
-		let dates = dates_by_habit.get(log.habitId);
+	const addDate = (map: Map<string, Set<string>>, habit_id: string, date: string) => {
+		let dates = map.get(habit_id);
 		if (!dates) {
 			dates = new Set<string>();
-			dates_by_habit.set(log.habitId, dates);
+			map.set(habit_id, dates);
 		}
-		dates.add(log.date);
+		dates.add(date);
+	};
+
+	for (const log of logs) {
+		const key = `${log.habitId}-${log.date}`;
+
+		if (log.status === "SKIPPED") {
+			skipped_set.add(key);
+			addDate(skipped_by_habit, log.habitId, log.date);
+			if (log.note) note_by_key.set(key, log.note);
+			continue;
+		}
+
+		done_set.add(key);
+		addDate(done_by_habit, log.habitId, log.date);
 
 		if (log.date.startsWith(month_prefix)) {
 			achieved_by_habit.set(log.habitId, (achieved_by_habit.get(log.habitId) ?? 0) + 1);
@@ -133,9 +148,11 @@ const HabitGrid = ({ board_id, habits, logs, year, month_num, days_count, today_
 						month_num={month_num}
 						days_count={days_count}
 						today_iso={today_iso}
-						logged_set={logged_set}
+						done_set={done_set}
+						skipped_set={skipped_set}
+						note_by_key={note_by_key}
 						achieved={achieved_by_habit.get(habit.id) ?? 0}
-						stats={buildHabitStats(dates_by_habit.get(habit.id) ?? new Set<string>(), today_iso ?? "")}
+						stats={buildHabitStats(done_by_habit.get(habit.id) ?? new Set<string>(), skipped_by_habit.get(habit.id) ?? new Set<string>(), today_iso ?? "")}
 						is_disabled={toggling_habit_ids.has(habit.id)}
 						is_reordering={is_reordering}
 						onToggle={onToggle}
@@ -154,9 +171,11 @@ const HabitGrid = ({ board_id, habits, logs, year, month_num, days_count, today_
 						month_num={month_num}
 						days_count={days_count}
 						today_iso={today_iso}
-						logged_set={logged_set}
+						done_set={done_set}
+						skipped_set={skipped_set}
+						note_by_key={note_by_key}
 						achieved={achieved_by_habit.get(habit.id) ?? 0}
-						stats={buildHabitStats(dates_by_habit.get(habit.id) ?? new Set<string>(), today_iso ?? "")}
+						stats={buildHabitStats(done_by_habit.get(habit.id) ?? new Set<string>(), skipped_by_habit.get(habit.id) ?? new Set<string>(), today_iso ?? "")}
 						is_disabled={toggling_habit_ids.has(habit.id)}
 						is_reordering={is_reordering}
 						is_locked
@@ -178,9 +197,11 @@ const HabitGrid = ({ board_id, habits, logs, year, month_num, days_count, today_
 							month_num={month_num}
 							days_count={days_count}
 							today_iso={today_iso}
-							logged_set={logged_set}
+							done_set={done_set}
+							skipped_set={skipped_set}
+							note_by_key={note_by_key}
 							achieved={achieved_by_habit.get(habit.id) ?? 0}
-							stats={buildHabitStats(dates_by_habit.get(habit.id) ?? new Set<string>(), today_iso ?? "")}
+							stats={buildHabitStats(done_by_habit.get(habit.id) ?? new Set<string>(), skipped_by_habit.get(habit.id) ?? new Set<string>(), today_iso ?? "")}
 							is_disabled={false}
 							is_reordering={false}
 							onToggle={onToggle}

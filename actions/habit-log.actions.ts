@@ -21,40 +21,43 @@ export async function getHabitLogsForBoard(board_id: string): Promise<HabitLog[]
 		where: {
 			habit: { boardId: board_id }
 		},
-		select: { habitId: true, date: true }
+		select: { habitId: true, date: true, status: true, note: true }
 	});
 
 	return logs.map((log) => ({
 		habitId: log.habitId,
-		date: log.date.toISOString().slice(0, 10)
+		date: log.date.toISOString().slice(0, 10),
+		status: log.status,
+		note: log.note
 	}));
 }
 
 /**
- * DOCU: Toggles a habit log for a given habit and date. Creates if missing, deletes if present. <br>
- * Triggered: When the user clicks a day cell in the habit grid. <br>
- * Last Updated: April 25, 2026
+ * DOCU: Sets a habit's log for a given date to the requested state: DONE / SKIPPED upsert a log row, NONE clears it. The client sends the target state (it knows the chip's current state), so this stays stateless. <br>
+ * Triggered: When the user cycles a day chip or the today-toggle in the habit grid. <br>
+ * Last Updated: June 27, 2026
  * @author Jhones
  */
 export const toggleHabitLogAction = authActionClient
 	.schema(toggle_habit_log_schema)
 	.action(async ({ parsedInput }) => {
-		const { habit_id, date } = parsedInput;
+		const { habit_id, date, status } = parsedInput;
 		const date_obj = new Date(`${date}T00:00:00.000Z`);
 
-		const existing = await prisma.habitLog.findUnique({
-			where: { habitId_date: { habitId: habit_id, date: date_obj } }
-		});
-
-		if (existing) {
-			await prisma.habitLog.delete({
-				where: { habitId_date: { habitId: habit_id, date: date_obj } }
+		if (status === "NONE") {
+			await prisma.habitLog.deleteMany({
+				where: { habitId: habit_id, date: date_obj }
 			});
-			return { habitId: habit_id, date, completed: false };
+			return { habitId: habit_id, date, status: null };
 		}
 
-		await prisma.habitLog.create({
-			data: { habitId: habit_id, date: date_obj }
+		/* Only a skip carries a note; a DONE day clears any prior reason. */
+		const note = status === "SKIPPED" ? parsedInput.note ?? null : null;
+
+		await prisma.habitLog.upsert({
+			where: { habitId_date: { habitId: habit_id, date: date_obj } },
+			create: { habitId: habit_id, date: date_obj, status, note },
+			update: { status, note }
 		});
-		return { habitId: habit_id, date, completed: true };
+		return { habitId: habit_id, date, status, note };
 	});

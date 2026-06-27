@@ -12,39 +12,45 @@ export interface HabitStats {
 }
 
 /**
- * DOCU: Derives a habit's display stats from its set of logged `YYYY-MM-DD` dates. Current streak counts consecutive logged days ending today — or yesterday when today isn't done yet, so an unfinished day doesn't break the run. Best streak is the longest consecutive run ever logged. rate_30 is the percentage of the last 30 days (including today) that were logged. <br>
+ * DOCU: Derives a habit's display stats from its DONE and SKIPPED `YYYY-MM-DD` date sets. A SKIPPED day is neutral: it bridges a run (doesn't break it) but doesn't count toward it, and it's excluded from the rate denominator. Current streak counts consecutive DONE days ending today — with a grace day when today is still unmarked. Best streak is the most DONE days in any consecutive run of marked days. rate_30 is DONE days over the eligible (non-skipped) days in the last 30. <br>
  * Triggered: Per habit in HabitGrid whenever logs change (incl. optimistic toggles). <br>
  * Last Updated: June 27, 2026
  * @author Jhones
  */
-export function buildHabitStats(logged_dates: Set<string>, today_iso: string): HabitStats {
-	const logged_today = logged_dates.has(today_iso);
+export function buildHabitStats(done_dates: Set<string>, skipped_dates: Set<string>, today_iso: string): HabitStats {
+	const logged_today = done_dates.has(today_iso);
+	const isMarked = (date: string) => done_dates.has(date) || skipped_dates.has(date);
 
-	/* Current streak: walk backwards from today (grace one day if today isn't done yet). */
+	/* Current streak: walk backwards over marked days, counting DONE and bridging SKIPPED. Grace one day if today isn't marked yet so an unfinished day doesn't break the run. */
 	let current_streak = 0;
-	let cursor = logged_today ? today_iso : shiftDate(today_iso, -1);
-	while (logged_dates.has(cursor)) {
-		current_streak++;
+	let cursor = isMarked(today_iso) ? today_iso : shiftDate(today_iso, -1);
+	while (isMarked(cursor)) {
+		if (done_dates.has(cursor)) current_streak++;
 		cursor = shiftDate(cursor, -1);
 	}
 
-	/* Best streak: sort all logged dates and measure the longest consecutive run. */
-	const sorted = Array.from(logged_dates).sort();
+	/* Best streak: over the union of marked days, count DONE within each maximal run of consecutive calendar days (skips bridge but don't count). */
+	const union = Array.from(new Set([...done_dates, ...skipped_dates])).sort();
 	let best_streak = 0;
 	let run = 0;
 	let prev: string | null = null;
-	for (const date of sorted) {
-		run = prev !== null && shiftDate(prev, 1) === date ? run + 1 : 1;
+	for (const date of union) {
+		const is_consecutive = prev !== null && shiftDate(prev, 1) === date;
+		run = (is_consecutive ? run : 0) + (done_dates.has(date) ? 1 : 0);
 		if (run > best_streak) best_streak = run;
 		prev = date;
 	}
 
-	/* 30-day rate: share of the last RATE_WINDOW_DAYS days that are logged. */
-	let hits = 0;
+	/* 30-day rate: DONE days over the eligible window (last 30 days minus skipped ones). */
+	let done_hits = 0;
+	let skipped_hits = 0;
 	for (let offset = 0; offset < RATE_WINDOW_DAYS; offset++) {
-		if (logged_dates.has(shiftDate(today_iso, -offset))) hits++;
+		const date = shiftDate(today_iso, -offset);
+		if (done_dates.has(date)) done_hits++;
+		else if (skipped_dates.has(date)) skipped_hits++;
 	}
-	const rate_30 = Math.round((hits / RATE_WINDOW_DAYS) * 100);
+	const eligible = RATE_WINDOW_DAYS - skipped_hits;
+	const rate_30 = eligible > 0 ? Math.round((done_hits / eligible) * 100) : 0;
 
 	return { logged_today, current_streak, best_streak, rate_30 };
 }
