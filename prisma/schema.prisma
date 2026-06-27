@@ -174,12 +174,19 @@ model TaskTag {
   @@id([taskId, tagId])
 }
 
+enum HabitLogStatus {
+  DONE
+  SKIPPED
+}
+
 model HabitLog {
-  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  habitId   String   @db.Uuid
-  habit     Habit    @relation(fields: [habitId], references: [id], onDelete: Cascade)
-  date      DateTime @db.Date
-  createdAt DateTime @default(now()) @db.Timestamp(6)
+  id        String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  habitId   String         @db.Uuid
+  habit     Habit          @relation(fields: [habitId], references: [id], onDelete: Cascade)
+  date      DateTime       @db.Date
+  status    HabitLogStatus @default(DONE)
+  note      String?
+  createdAt DateTime       @default(now()) @db.Timestamp(6)
 
   @@unique([habitId, date])
   @@index([habitId])

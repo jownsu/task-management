@@ -6,12 +6,16 @@ import { useEffect, useRef, useState } from "react";
 /* COMPONENTS */
 import HabitDayChip from "@/components/habit-tracker/habit-day-chip";
 import ChipConfetti from "@/components/habit-tracker/chip-confetti";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 /* PLUGINS */
 import { useSortable } from "@dnd-kit/react/sortable";
 
 /* ICONS */
-import { MdEdit, MdDragIndicator, MdCheckCircle, MdRadioButtonUnchecked, MdLocalFireDepartment, MdEmojiEvents, MdInsights, MdFlag } from "react-icons/md";
+import { MdEdit, MdDragIndicator, MdCheckCircle, MdRadioButtonUnchecked, MdLocalFireDepartment, MdEmojiEvents, MdInsights, MdFlag, MdEventBusy, MdHelpOutline } from "react-icons/md";
 
 /* STORE */
 import { useBoardStore } from "@/store/board.store";
@@ -22,8 +26,11 @@ import { getContrastColor } from "@/lib/helpers";
 import { cn } from "@/lib/utils";
 
 /* TYPES */
-import { Habit } from "@/types";
+import { Habit, HabitLogStatus } from "@/types";
 import { HabitStats } from "@/lib/habit-stats";
+
+/* CONSTANTS */
+import { MAX_DESCRIPTION_LENGTH } from "@/constants";
 
 /* Duration of the today-toggle celebration. Must outlast the longest animation
    it triggers (the confetti-fly burst, 700ms — see globals.css). */
@@ -36,13 +43,15 @@ interface Props {
 	month_num: number;
 	days_count: number;
 	today_iso: string | null;
-	logged_set: Set<string>;
+	done_set: Set<string>;
+	skipped_set: Set<string>;
+	note_by_key: Map<string, string>;
 	achieved: number;
 	stats: HabitStats;
 	is_disabled: boolean;
 	is_reordering: boolean;
 	is_locked?: boolean;
-	onToggle: (habit_id: string, date: string) => void;
+	onToggle: (habit_id: string, date: string, status: HabitLogStatus | "NONE", note?: string) => void;
 }
 
 /**
@@ -51,12 +60,15 @@ interface Props {
  * Last Updated: June 27, 2026
  * @author Jhones
  */
-const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, logged_set, achieved, stats, is_disabled, is_reordering, is_locked = false, onToggle }: Props) => {
+const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, done_set, skipped_set, note_by_key, achieved, stats, is_disabled, is_reordering, is_locked = false, onToggle }: Props) => {
 	const setModal = useBoardStore((state) => state.setModal);
 	const setSelectedHabit = useBoardStore((state) => state.setSelectedHabit);
 
 	const [element, setElement] = useState<Element | null>(null);
 	const [is_celebrating, setIsCelebrating] = useState(false);
+	const [is_skip_open, setIsSkipOpen] = useState(false);
+	const [skip_reason, setSkipReason] = useState("");
+	const [skip_date, setSkipDate] = useState<string | null>(null);
 	const handle_ref = useRef<HTMLButtonElement | null>(null);
 	const celebration_timeout_ref = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -82,6 +94,7 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, logge
 	const days = Array.from({ length: days_count }, (_, idx) => idx + 1);
 	const goal_met = achieved >= habit.goal;
 	const is_ended = !!habit.deadline && !!today_iso && habit.deadline < today_iso;
+	const today_skipped = !!today_iso && skipped_set.has(`${habit.id}-${today_iso}`);
 
 	const handleEditClick = () => {
 		setSelectedHabit(habit);
@@ -111,7 +124,32 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, logge
 			}, CELEBRATION_DURATION_MS);
 		}
 
-		onToggle(habit.id, today_iso);
+		onToggle(habit.id, today_iso, stats.logged_today ? "NONE" : "DONE");
+	};
+
+	/**
+	 * DOCU: Confirms a skip for the current day with the entered reason, then closes and resets the dialog. Skips only ever target today. <br>
+	 * Triggered: When the user submits the skip-reason dialog. <br>
+	 * Last Updated: June 27, 2026
+	 * @author Jhones
+	 */
+	const handleSkipConfirm = () => {
+		if (!skip_date || !skip_reason.trim()) return;
+		onToggle(habit.id, skip_date, "SKIPPED", skip_reason.trim());
+		setIsSkipOpen(false);
+		setSkipReason("");
+	};
+
+	/**
+	 * DOCU: Opens the skip-reason dialog for a specific day (today via the button, or a past day via long-press). <br>
+	 * Triggered: From the "Skip today" button and a chip long-press. <br>
+	 * Last Updated: June 27, 2026
+	 * @author Jhones
+	 */
+	const openSkip = (date: string) => {
+		setSkipDate(date);
+		setSkipReason("");
+		setIsSkipOpen(true);
 	};
 
 	return (
@@ -141,6 +179,18 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, logge
 					<span className={cn("text-body-md", goal_met ? "text-success" : "text-medium-grey")}>
 						<span className="font-bold">{achieved}</span> / {habit.goal}
 					</span>
+					{!is_locked && (
+						<TooltipProvider delayDuration={150}>
+							<Tooltip>
+								<TooltipTrigger asChild>
+									<button type="button" aria-label="How to log this habit" className="text-medium-grey hover:text-primary cursor-pointer">
+										<MdHelpOutline className="size-[16]" />
+									</button>
+								</TooltipTrigger>
+								<TooltipContent>Tap a day to mark it done. Long-press a past day to skip it (rest day, sick, etc.).</TooltipContent>
+							</Tooltip>
+						</TooltipProvider>
+					)}
 					{!is_locked && (
 						<button
 							type="button"
@@ -187,27 +237,34 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, logge
 			<div className={cn("flex flex-wrap gap-[6] transition-opacity", (is_disabled || is_locked) && "pointer-events-none", is_disabled && "opacity-50", isDragging && "opacity-0")} aria-busy={is_disabled}>
 				{days.map((day) => {
 					const date = buildDateString(year, month_num, day);
+					const key = `${habit.id}-${date}`;
+					const status: HabitLogStatus | "NONE" = done_set.has(key) ? "DONE" : skipped_set.has(key) ? "SKIPPED" : "NONE";
+					const is_future = !!today_iso && date > today_iso;
 					return (
 						<HabitDayChip
 							key={date}
 							day={day}
-							is_logged={logged_set.has(`${habit.id}-${date}`)}
+							status={status}
 							is_today={date === today_iso}
+							is_future={is_future}
 							theme={habit.theme}
 							is_disabled={is_disabled || is_locked}
-							onClick={() => onToggle(habit.id, date)}
+							note={note_by_key.get(key)}
+							onChange={(next) => onToggle(habit.id, date, next)}
+							onLongPress={() => openSkip(date)}
 						/>
 					);
 				})}
 			</div>
 
 			{!is_locked && (
+				<div className="mt-auto flex flex-col lg:flex-row gap-[8]">
 				<button
 					type="button"
 					onClick={handleTodayToggle}
 					disabled={is_disabled || !today_iso}
 					className={cn(
-						"relative mt-auto flex items-center justify-center gap-[8] w-full rounded-md border border-lines py-[10] text-body-md font-bold cursor-pointer transition-colors disabled:cursor-not-allowed",
+						"relative flex-1 flex items-center justify-center gap-[8] whitespace-nowrap rounded-md border border-lines py-[10] text-body-sm font-bold cursor-pointer transition-colors disabled:cursor-not-allowed",
 						/* Don't dim while celebrating — the in-flight toggle sets disabled, which would otherwise wash out the pop + confetti. */
 						!is_celebrating && "disabled:opacity-50",
 						!stats.logged_today && "hover:border-primary hover:text-primary",
@@ -219,9 +276,53 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, logge
 				>
 					{is_celebrating && <ChipConfetti />}
 					{stats.logged_today ? <MdCheckCircle className="size-[20]" /> : <MdRadioButtonUnchecked className="size-[20]" />}
-					{stats.logged_today ? "Done today" : "Mark today done"}
+					{stats.logged_today ? "Done today" : "Mark done"}
 				</button>
+
+				{!stats.logged_today && (
+				today_skipped ? (
+					<button
+						type="button"
+						onClick={() => today_iso && onToggle(habit.id, today_iso, "NONE")}
+						disabled={is_disabled}
+						title={today_iso && note_by_key.get(`${habit.id}-${today_iso}`) ? `Skipped: ${note_by_key.get(`${habit.id}-${today_iso}`)}` : undefined}
+						className={cn("flex-1 flex items-center justify-center gap-[8] whitespace-nowrap rounded-md border border-dashed border-medium-grey py-[8] text-body-sm font-bold text-medium-grey cursor-pointer transition-colors hover:text-primary hover:border-primary disabled:cursor-not-allowed disabled:opacity-50", isDragging && "opacity-0")}
+					>
+						<MdEventBusy className="size-[18]" /> Undo skip
+					</button>
+				) : (
+					<button
+						type="button"
+						onClick={() => today_iso && openSkip(today_iso)}
+						disabled={is_disabled || !today_iso}
+						className={cn("flex-1 flex items-center justify-center gap-[8] whitespace-nowrap rounded-md border border-lines py-[8] text-body-sm font-bold text-medium-grey cursor-pointer transition-colors hover:text-primary hover:border-primary disabled:cursor-not-allowed disabled:opacity-50", isDragging && "opacity-0")}
+					>
+						<MdEventBusy className="size-[18]" /> Skip today
+					</button>
+				)
 			)}
+				</div>
+			)}
+
+			<Dialog open={is_skip_open} onOpenChange={(open) => { setIsSkipOpen(open); if (!open) setSkipReason(""); }}>
+				<DialogContent>
+					<DialogHeader>
+						<DialogTitle className="text-h-lg">{skip_date && skip_date !== today_iso ? `Skip ${formatDateLabel(skip_date)}` : "Skip today"}</DialogTitle>
+					</DialogHeader>
+					<Textarea
+						value={skip_reason}
+						onChange={(event) => setSkipReason(event.target.value)}
+						placeholder="Why are you skipping this day? e.g. Rest day, sick, travelling."
+						className="h-[100]"
+						maxLength={MAX_DESCRIPTION_LENGTH}
+						autoFocus
+					/>
+					<DialogFooter>
+						<Button type="button" variant="secondary" onClick={() => setIsSkipOpen(false)}>Cancel</Button>
+						<Button type="button" onClick={handleSkipConfirm} disabled={!skip_reason.trim()}>Skip day</Button>
+					</DialogFooter>
+				</DialogContent>
+			</Dialog>
 		</div>
 	);
 };

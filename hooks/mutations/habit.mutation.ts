@@ -109,11 +109,10 @@ export const useToggleHabitLog = (board_id: string) => {
 
 			queryClient.setQueryData<HabitLog[]>(queryKey, (logs) => {
 				if (!logs) return logs;
-				const exists = logs.some((log) => log.habitId === payload.habit_id && log.date === payload.date);
-				if (exists) {
-					return logs.filter((log) => !(log.habitId === payload.habit_id && log.date === payload.date));
-				}
-				return [...logs, { habitId: payload.habit_id, date: payload.date }];
+				const without = logs.filter((log) => !(log.habitId === payload.habit_id && log.date === payload.date));
+				if (payload.status === "NONE") return without;
+				const note = payload.status === "SKIPPED" ? payload.note ?? null : null;
+				return [...without, { habitId: payload.habit_id, date: payload.date, status: payload.status, note }];
 			});
 
 			return { previous_logs };

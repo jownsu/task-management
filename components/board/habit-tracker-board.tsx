@@ -27,6 +27,9 @@ import { useToggleHabitLog } from "@/hooks/mutations/habit.mutation";
 /* UTILITIES */
 import { currentYearMonth, daysInMonth, formatLocalDate, parseYearMonth } from "@/lib/date-helpers";
 
+/* TYPES */
+import { HabitLogStatus } from "@/types";
+
 /**
  * DOCU: Habit-tracker board orchestrator. Reads month from URL (nuqs), fetches habits + logs, renders MonthPicker, HabitGrid, and modals. Tracks which habits have an in-flight toggle so their cards can be disabled to prevent click-spamming. <br>
  * Triggered: On the habit-tracker board detail page. <br>
@@ -54,11 +57,11 @@ const HabitTrackerBoard = () => {
 	 * Last Updated: May 30, 2026
 	 * @author Jhones
 	 */
-	const handleToggle = (habit_id: string, date: string) => {
+	const handleToggle = (habit_id: string, date: string, status: HabitLogStatus | "NONE", note?: string) => {
 		setTogglingHabitIds((prev) => new Set(prev).add(habit_id));
 
 		toggleHabitLog(
-			{ habit_id, date },
+			{ habit_id, date, status, note },
 			{
 				onSettled: () => {
 					setTogglingHabitIds((prev) => {

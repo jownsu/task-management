@@ -25,9 +25,13 @@ export type Column = Pick<PrismaColumn, "id" | "name" | "theme" | "taskOrder"> &
 
 export type Habit = Pick<PrismaHabit, "id" | "name" | "description" | "theme" | "goal"> & { deadline: string | null };
 
+export type HabitLogStatus = "DONE" | "SKIPPED";
+
 export type HabitLog = {
 	habitId: string;
 	date: string;
+	status: HabitLogStatus;
+	note: string | null;
 };
 
 export type Subtask = Pick<PrismaSubtask, "id" | "title" | "isCompleted">;

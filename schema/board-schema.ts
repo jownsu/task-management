@@ -96,7 +96,11 @@ export const edit_habit_schema = z.object({
 
 export const toggle_habit_log_schema = z.object({
 	habit_id: z.string().uuid(),
-	date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date")
+	date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date"),
+	/* Target state for the day: DONE / SKIPPED set a log row, NONE clears it. */
+	status: z.enum(["DONE", "SKIPPED", "NONE"]),
+	/* Reason captured when skipping a day; ignored for DONE / NONE. */
+	note: z.string().max(MAX_DESCRIPTION_LENGTH, `Must be ${MAX_DESCRIPTION_LENGTH} characters or less`).optional()
 });
 
 export type BoardType = z.infer<typeof board_type_schema>;
