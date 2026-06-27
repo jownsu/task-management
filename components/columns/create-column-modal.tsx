@@ -21,7 +21,7 @@ import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { AddColumnSchema, add_column_schema } from "@/schema/column-schema";
 
 /* CONSTANTS */
-import { DEFAULT_COLUMN_THEME } from "@/constants";
+import { DEFAULT_COLUMN_THEME, MAX_TITLE_LENGTH } from "@/constants";
 
 /* STORE */
 import { useColumnStore } from "@/store/column.store";
@@ -104,6 +104,7 @@ const CreateColumnModal = () => {
 											{...field}
 											type="text"
 											placeholder="e.g. Todo"
+											maxLength={MAX_TITLE_LENGTH}
 											error={errors.name?.message}
 										/>
 									</div>

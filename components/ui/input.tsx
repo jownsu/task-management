@@ -10,6 +10,9 @@ interface Props {
 }
 
 function Input({ className, type, error, floating_error, containerClassName, ...props }: React.ComponentProps<"input"> & Props) {
+	const show_counter = props.maxLength != null && !floating_error;
+	const value_length = props.value != null ? String(props.value).length : 0;
+
 	return (
 		<div className={cn("flex flex-col w-full gap-[8] relative", containerClassName)}>
 			<input
@@ -26,7 +29,7 @@ function Input({ className, type, error, floating_error, containerClassName, ...
 			/>
 			{
 				error && (
-					<p 
+					<p
 						className={cn("text-destructive !text-b-lg", {
 							["absolute top-[10] right-[16]"]: floating_error
 						})}
@@ -35,6 +38,7 @@ function Input({ className, type, error, floating_error, containerClassName, ...
 					</p>
 				)
 			}
+			{show_counter && <p className="text-medium-grey !text-b-lg absolute right-0 bottom-full mb-[8]">{value_length}/{props.maxLength}</p>}
 		</div>
 	);
 }

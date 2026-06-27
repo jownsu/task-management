@@ -34,6 +34,7 @@ import { task_schema, TaskSchemaType, MAX_SUBTASKS } from "@/schema/task-schema"
 
 /* CONSTANTS */
 import { MAX_TASK_TAGS } from "@/schema/tag-schema";
+import { MAX_TITLE_LENGTH, MAX_DESCRIPTION_LENGTH } from "@/constants";
 
 /* STORE */
 import { useTaskStore } from "@/store/task.store";
@@ -206,6 +207,7 @@ const EditTaskModal = () => {
 										{...field}
 										type="text"
 										placeholder="e.g. Take coffee break"
+										maxLength={MAX_TITLE_LENGTH}
 										error={errors.title?.message}
 									/>
 								</FormItem>
@@ -222,6 +224,7 @@ const EditTaskModal = () => {
 										{...field}
 										placeholder="e.g. It's always good to take a break. This 15 minute break will  recharge the batteries a little."
 										className="h-[112]"
+										maxLength={MAX_DESCRIPTION_LENGTH}
 										error={errors.description?.message}
 									/>
 								</FormItem>
@@ -279,6 +282,7 @@ const EditTaskModal = () => {
 																value={undefined}
 																type="text"
 																placeholder="e.g. Done"
+																maxLength={MAX_TITLE_LENGTH}
 																error={errors.sub_tasks?.[field_index]?.title?.message}
 																floating_error
 															/>

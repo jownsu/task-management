@@ -10,6 +10,7 @@ import { useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Form, FormField, FormItem, FormLabel } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import ColorPicker from "@/components/ui/color-picker";
 
@@ -27,7 +28,7 @@ import { useBoardStore } from "@/store/board.store";
 import { useAddHabit } from "@/hooks/mutations/habit.mutation";
 
 /* CONSTANTS */
-import { DEFAULT_COLUMN_THEME } from "@/constants";
+import { DEFAULT_COLUMN_THEME, MAX_TITLE_LENGTH, MAX_DESCRIPTION_LENGTH } from "@/constants";
 
 /**
  * DOCU: Single-habit creation modal. Reads board_id from the URL params; submits to addHabitAction. <br>
@@ -45,6 +46,7 @@ const AddHabitModal = () => {
 		defaultValues: {
 			board_id,
 			name: "",
+			description: "",
 			theme: DEFAULT_COLUMN_THEME,
 			goal: 20
 		}
@@ -60,7 +62,7 @@ const AddHabitModal = () => {
 
 	useEffect(() => {
 		if (modals.add_habit) {
-			form.reset({ board_id, name: "", theme: DEFAULT_COLUMN_THEME, goal: 20 });
+			form.reset({ board_id, name: "", description: "", theme: DEFAULT_COLUMN_THEME, goal: 20 });
 		}
 	}, [modals.add_habit, board_id, form]);
 
@@ -87,7 +89,25 @@ const AddHabitModal = () => {
 										{...field}
 										type="text"
 										placeholder="e.g. Journal"
+										maxLength={MAX_TITLE_LENGTH}
 										error={errors.name?.message}
+									/>
+								</FormItem>
+							)}
+						/>
+
+						<FormField
+							control={form.control}
+							name="description"
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Description (optional)</FormLabel>
+									<Textarea
+										{...field}
+										placeholder="e.g. Write three lines before bed."
+										className="h-[80]"
+										maxLength={MAX_DESCRIPTION_LENGTH}
+										error={errors.description?.message}
 									/>
 								</FormItem>
 							)}

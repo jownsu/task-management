@@ -36,7 +36,7 @@ import { MdDeleteOutline, MdDragIndicator } from "react-icons/md";
 import { Column } from "@/types";
 
 /* CONSTANTS */
-import { DEFAULT_COLUMN_THEME } from "@/constants";
+import { DEFAULT_COLUMN_THEME, MAX_TITLE_LENGTH } from "@/constants";
 
 const EditTaskBoardModal = () => {
 	const board_modals = useBoardStore((state) => state.modals);
@@ -160,6 +160,7 @@ const EditTaskBoardModal = () => {
 										{...field}
 										type="text"
 										placeholder="e.g. Web Design"
+										maxLength={MAX_TITLE_LENGTH}
 										error={errors.name?.message}
 									/>
 								</FormItem>
@@ -197,6 +198,7 @@ const EditTaskBoardModal = () => {
 																{...field}
 																type="text"
 																placeholder="e.g. Done"
+																maxLength={MAX_TITLE_LENGTH}
 																error={errors.columns?.[field_index]?.name?.message}
 																floating_error
 															/>

@@ -32,7 +32,7 @@ import { IoIosClose } from "react-icons/io";
 import { MdDragIndicator } from "react-icons/md";
 
 /* CONSTANTS */
-import { DEFAULT_COLUMN_THEME } from "@/constants";
+import { DEFAULT_COLUMN_THEME, MAX_TITLE_LENGTH } from "@/constants";
 
 /**
  * DOCU: Edit board modal for HABIT_TRACKER boards. Allows renaming the board and editing/adding/removing habits with drag-to-reorder. <br>
@@ -161,6 +161,7 @@ const EditHabitBoardModal = () => {
 										{...field}
 										type="text"
 										placeholder="e.g. Daily Routine"
+										maxLength={MAX_TITLE_LENGTH}
 										error={errors.name?.message}
 									/>
 								</FormItem>
@@ -198,6 +199,7 @@ const EditHabitBoardModal = () => {
 															value={undefined}
 															type="text"
 															placeholder="e.g. Journal"
+															maxLength={MAX_TITLE_LENGTH}
 															error={errors.habits?.[field_index]?.name?.message}
 															floating_error
 														/>

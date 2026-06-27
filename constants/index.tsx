@@ -4,6 +4,11 @@ export const BREAKPOINTS = {
 
 export const STALE_TIME = 5 * 60 * 1000; // 5 minutes in milliseconds
 
+/* Shared character limits for titles/names and descriptions. Used by both the
+   Zod schemas (validation) and the Input/Textarea maxLength + counter UI. */
+export const MAX_TITLE_LENGTH = 50;
+export const MAX_DESCRIPTION_LENGTH = 150;
+
 export const DEFAULT_COLUMN_THEME = "#635FC7";
 
 export const PRESET_COLUMN_COLORS = [

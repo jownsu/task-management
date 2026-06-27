@@ -31,7 +31,7 @@ export const useAddHabit = (callback?: CallbackResponse) => {
 		mutationFn: (payload: AddHabitSchema) => executeAction(addHabitAction(payload)),
 		onSuccess: (response) => {
 			if (response) {
-				const new_habit: Habit = { id: response.id, name: response.name, theme: response.theme, goal: response.goal };
+				const new_habit: Habit = { id: response.id, name: response.name, description: response.description, theme: response.theme, goal: response.goal };
 
 				queryClient.setQueryData<Board>([...CACHE_KEY_HABIT_TRACKER_BOARD, response.board_id], (board) => {
 					if (!board) return board;
@@ -73,7 +73,7 @@ export const useEditHabit = (callback?: CallbackResponse) => {
 					return {
 						...board,
 						habits: (board.habits ?? []).map((habit) =>
-							habit.id === response.id ? { id: response.id, name: response.name, theme: response.theme, goal: response.goal } : habit
+							habit.id === response.id ? { id: response.id, name: response.name, description: response.description, theme: response.theme, goal: response.goal } : habit
 						)
 					};
 				});
@@ -92,14 +92,14 @@ export const useEditHabit = (callback?: CallbackResponse) => {
 };
 
 /**
- * DOCU: Toggles a habit log on a given date with optimistic cache update + rollback on failure. <br>
- * Triggered: When the user clicks a day cell in the habit grid. <br>
- * Last Updated: April 25, 2026
+ * DOCU: Toggles a habit log on a given date with optimistic cache update + rollback on failure. Operates on the board's full log cache so both the calendar chips and the today-button stay in sync regardless of the visible month. <br>
+ * Triggered: When the user clicks a day chip or the "today" toggle in a habit card. <br>
+ * Last Updated: June 27, 2026
  * @author Jhones
  */
-export const useToggleHabitLog = (board_id: string, year: number, month_num: number) => {
+export const useToggleHabitLog = (board_id: string) => {
 	const queryClient = useQueryClient();
-	const queryKey = [...CACHE_KEY_HABIT_LOGS, board_id, year, month_num];
+	const queryKey = [...CACHE_KEY_HABIT_LOGS, board_id];
 
 	const { mutate: toggleHabitLog, ...rest } = useMutation({
 		mutationFn: (payload: ToggleHabitLogSchema) => executeAction(toggleHabitLogAction(payload)),
