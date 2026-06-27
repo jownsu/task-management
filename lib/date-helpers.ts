@@ -89,6 +89,18 @@ export function shiftDate(iso: string, delta: number): string {
 }
 
 /**
+ * DOCU: Formats a `YYYY-MM-DD` string as a short human-readable label (e.g. "Jul 15, 2026"). Parses in UTC so it never drifts a day across timezones. <br>
+ * Triggered: When displaying a habit's deadline on its card and in the ended-habits section. <br>
+ * Last Updated: June 27, 2026
+ * @author Jhones
+ */
+export function formatDateLabel(iso: string): string {
+	const [year, month, day] = iso.split("-").map(Number);
+	const date = new Date(Date.UTC(year, month - 1, day));
+	return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
+
+/**
  * DOCU: Returns the weekday letter (M/T/W/T/F/S/S) for a given year/month/day. Day-of-week index is 0=Sun, 1=Mon, ..., 6=Sat. <br>
  * Triggered: When rendering the day-letter row of the habit grid header. <br>
  * Last Updated: April 25, 2026

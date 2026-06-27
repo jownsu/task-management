@@ -154,6 +154,7 @@ model Habit {
   id          String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   name        String
   description String?
+  deadline    DateTime?  @db.Date
   theme       String     @default("#635FC7")
   goal        Int        @default(0)
   boardId   String     @db.Uuid

@@ -257,8 +257,22 @@ body {
 	animation: habit-pop 550ms ease-in-out;
 }
 
+/* Gentle pulse for the full-width "today" button — a 1.3x pop (chip-sized)
+   would balloon a full-width element past the card edges, so it scales subtly. */
+@keyframes habit-pop-soft {
+	0% { transform: scale(1); }
+	35% { transform: scale(1.04); }
+	65% { transform: scale(0.99); }
+	100% { transform: scale(1); }
+}
+
+.animate-habit-pop-soft {
+	animation: habit-pop-soft 550ms ease-in-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
-	.animate-habit-pop {
+	.animate-habit-pop,
+	.animate-habit-pop-soft {
 		animation: none !important;
 	}
 }
