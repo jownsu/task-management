@@ -79,6 +79,7 @@ export const editHabitTrackerBoard = authActionClient
 				id: habit.id,
 				name: habit.name,
 				description: habit.description,
+				deadline: habit.deadline ? habit.deadline.toISOString().slice(0, 10) : null,
 				theme: habit.theme,
 				goal: habit.goal
 			}))
@@ -111,6 +112,7 @@ export async function getHabitTrackerBoardById(board_id: string): Promise<Board 
 			id: habit.id,
 			name: habit.name,
 			description: habit.description,
+			deadline: habit.deadline ? habit.deadline.toISOString().slice(0, 10) : null,
 			theme: habit.theme,
 			goal: habit.goal
 		}))
@@ -126,11 +128,11 @@ export async function getHabitTrackerBoardById(board_id: string): Promise<Board 
 export const addHabitAction = authActionClient
 	.schema(add_habit_schema)
 	.action(async ({ parsedInput, ctx }) => {
-		const { board_id, name, description, theme, goal } = parsedInput;
+		const { board_id, name, description, deadline, theme, goal } = parsedInput;
 
 		const habit = await prisma.$transaction(async (tx) => {
 			const new_habit = await tx.habit.create({
-				data: { name, description: description ?? null, theme, goal, boardId: board_id }
+				data: { name, description: description ?? null, deadline: deadline ? new Date(deadline) : null, theme, goal, boardId: board_id }
 			});
 
 			await tx.board.update({
@@ -145,6 +147,7 @@ export const addHabitAction = authActionClient
 			id: habit.id,
 			name: habit.name,
 			description: habit.description,
+			deadline: habit.deadline ? habit.deadline.toISOString().slice(0, 10) : null,
 			theme: habit.theme,
 			goal: habit.goal,
 			board_id
@@ -175,7 +178,7 @@ export const reorderHabitAction = authActionClient
 export const editHabitAction = authActionClient
 	.schema(edit_habit_schema)
 	.action(async ({ parsedInput, ctx }) => {
-		const { id, board_id, name, description, theme, goal } = parsedInput;
+		const { id, board_id, name, description, deadline, theme, goal } = parsedInput;
 
 		const board = await prisma.board.findUnique({
 			where: { id: board_id, userId: ctx.userId },
@@ -186,13 +189,14 @@ export const editHabitAction = authActionClient
 
 		const habit = await prisma.habit.update({
 			where: { id, boardId: board_id },
-			data: { name, description: description ?? null, theme, goal }
+			data: { name, description: description ?? null, deadline: deadline ? new Date(deadline) : null, theme, goal }
 		});
 
 		return {
 			id: habit.id,
 			name: habit.name,
 			description: habit.description,
+			deadline: habit.deadline ? habit.deadline.toISOString().slice(0, 10) : null,
 			theme: habit.theme,
 			goal: habit.goal,
 			board_id

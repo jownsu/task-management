@@ -11,13 +11,13 @@ import ChipConfetti from "@/components/habit-tracker/chip-confetti";
 import { useSortable } from "@dnd-kit/react/sortable";
 
 /* ICONS */
-import { MdEdit, MdDragIndicator, MdCheckCircle, MdRadioButtonUnchecked, MdLocalFireDepartment, MdEmojiEvents, MdInsights } from "react-icons/md";
+import { MdEdit, MdDragIndicator, MdCheckCircle, MdRadioButtonUnchecked, MdLocalFireDepartment, MdEmojiEvents, MdInsights, MdFlag } from "react-icons/md";
 
 /* STORE */
 import { useBoardStore } from "@/store/board.store";
 
 /* UTILITIES */
-import { buildDateString } from "@/lib/date-helpers";
+import { buildDateString, formatDateLabel } from "@/lib/date-helpers";
 import { getContrastColor } from "@/lib/helpers";
 import { cn } from "@/lib/utils";
 
@@ -41,6 +41,7 @@ interface Props {
 	stats: HabitStats;
 	is_disabled: boolean;
 	is_reordering: boolean;
+	is_locked?: boolean;
 	onToggle: (habit_id: string, date: string) => void;
 }
 
@@ -50,7 +51,7 @@ interface Props {
  * Last Updated: June 27, 2026
  * @author Jhones
  */
-const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, logged_set, achieved, stats, is_disabled, is_reordering, onToggle }: Props) => {
+const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, logged_set, achieved, stats, is_disabled, is_reordering, is_locked = false, onToggle }: Props) => {
 	const setModal = useBoardStore((state) => state.setModal);
 	const setSelectedHabit = useBoardStore((state) => state.setSelectedHabit);
 
@@ -75,11 +76,12 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, logge
 		type: "habit-card",
 		accept: "habit-card",
 		group: "habits",
-		disabled: is_reordering
+		disabled: is_reordering || is_locked
 	});
 
 	const days = Array.from({ length: days_count }, (_, idx) => idx + 1);
 	const goal_met = achieved >= habit.goal;
+	const is_ended = !!habit.deadline && !!today_iso && habit.deadline < today_iso;
 
 	const handleEditClick = () => {
 		setSelectedHabit(habit);
@@ -123,32 +125,43 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, logge
 		>
 			<div className={cn("flex items-center justify-between gap-[8]", isDragging && "opacity-0")}>
 				<div className="flex items-center gap-[8] min-w-0">
-					<button
-						ref={handle_ref}
-						type="button"
-						className={cn("text-medium-grey hover:text-primary cursor-grab touch-none shrink-0", is_reordering && "cursor-not-allowed")}
-						aria-label={`Reorder habit ${habit.name}`}
-					>
-						<MdDragIndicator className="size-[16]" />
-					</button>
+					{!is_locked && (
+						<button
+							ref={handle_ref}
+							type="button"
+							className={cn("text-medium-grey hover:text-primary cursor-grab touch-none shrink-0", is_reordering && "cursor-not-allowed")}
+							aria-label={`Reorder habit ${habit.name}`}
+						>
+							<MdDragIndicator className="size-[16]" />
+						</button>
+					)}
 					<span className="truncate text-body-md font-bold">{habit.name}</span>
 				</div>
 				<div className="flex items-center gap-[8] shrink-0">
 					<span className={cn("text-body-md", goal_met ? "text-success" : "text-medium-grey")}>
 						<span className="font-bold">{achieved}</span> / {habit.goal}
 					</span>
-					<button
-						type="button"
-						onClick={handleEditClick}
-						className="text-medium-grey hover:text-primary cursor-pointer"
-						aria-label={`Edit habit ${habit.name}`}
-					>
-						<MdEdit className="size-[16]" />
-					</button>
+					{!is_locked && (
+						<button
+							type="button"
+							onClick={handleEditClick}
+							className="text-medium-grey hover:text-primary cursor-pointer"
+							aria-label={`Edit habit ${habit.name}`}
+						>
+							<MdEdit className="size-[16]" />
+						</button>
+					)}
 				</div>
 			</div>
 
 			{habit.description && <p className={cn("text-body-sm text-medium-grey break-words line-clamp-2", isDragging && "opacity-0")}>{habit.description}</p>}
+
+			{habit.deadline && (
+				<p className={cn("flex items-center gap-[6] text-body-sm", is_ended ? "text-primary" : "text-medium-grey", isDragging && "opacity-0")}>
+					<MdFlag className="size-[14] shrink-0" />
+					{is_ended ? "Ended" : "Ends"} {formatDateLabel(habit.deadline)}
+				</p>
+			)}
 
 			<div className={cn("flex items-stretch rounded-md border border-lines divide-x divide-lines", isDragging && "opacity-0")}>
 				<div className="flex-1 flex flex-col items-center gap-[2] py-[8]">
@@ -171,7 +184,7 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, logge
 				</div>
 			</div>
 
-			<div className={cn("flex flex-wrap gap-[6] transition-opacity", is_disabled && "pointer-events-none opacity-50", isDragging && "opacity-0")} aria-busy={is_disabled}>
+			<div className={cn("flex flex-wrap gap-[6] transition-opacity", (is_disabled || is_locked) && "pointer-events-none", is_disabled && "opacity-50", isDragging && "opacity-0")} aria-busy={is_disabled}>
 				{days.map((day) => {
 					const date = buildDateString(year, month_num, day);
 					return (
@@ -181,30 +194,34 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, logge
 							is_logged={logged_set.has(`${habit.id}-${date}`)}
 							is_today={date === today_iso}
 							theme={habit.theme}
-							is_disabled={is_disabled}
+							is_disabled={is_disabled || is_locked}
 							onClick={() => onToggle(habit.id, date)}
 						/>
 					);
 				})}
 			</div>
 
-			<button
-				type="button"
-				onClick={handleTodayToggle}
-				disabled={is_disabled || !today_iso}
-				className={cn(
-					"relative mt-auto flex items-center justify-center gap-[8] w-full rounded-md border border-lines py-[10] text-body-md font-bold cursor-pointer transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-					!stats.logged_today && "hover:border-primary hover:text-primary",
-					is_celebrating && "animate-habit-pop",
-					isDragging && "opacity-0"
-				)}
-				style={stats.logged_today ? { backgroundColor: habit.theme, color: getContrastColor(habit.theme) } : undefined}
-				aria-pressed={stats.logged_today}
-			>
-				{is_celebrating && <ChipConfetti />}
-				{stats.logged_today ? <MdCheckCircle className="size-[20]" /> : <MdRadioButtonUnchecked className="size-[20]" />}
-				{stats.logged_today ? "Done today" : "Mark today done"}
-			</button>
+			{!is_locked && (
+				<button
+					type="button"
+					onClick={handleTodayToggle}
+					disabled={is_disabled || !today_iso}
+					className={cn(
+						"relative mt-auto flex items-center justify-center gap-[8] w-full rounded-md border border-lines py-[10] text-body-md font-bold cursor-pointer transition-colors disabled:cursor-not-allowed",
+						/* Don't dim while celebrating — the in-flight toggle sets disabled, which would otherwise wash out the pop + confetti. */
+						!is_celebrating && "disabled:opacity-50",
+						!stats.logged_today && "hover:border-primary hover:text-primary",
+						is_celebrating && "animate-habit-pop-soft",
+						isDragging && "opacity-0"
+					)}
+					style={stats.logged_today ? { backgroundColor: habit.theme, color: getContrastColor(habit.theme) } : undefined}
+					aria-pressed={stats.logged_today}
+				>
+					{is_celebrating && <ChipConfetti />}
+					{stats.logged_today ? <MdCheckCircle className="size-[20]" /> : <MdRadioButtonUnchecked className="size-[20]" />}
+					{stats.logged_today ? "Done today" : "Mark today done"}
+				</button>
+			)}
 		</div>
 	);
 };

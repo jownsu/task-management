@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 /* COMPONENTS */
 import HabitCard from "@/components/habit-tracker/habit-card";
 import CreateHabitItem from "@/components/habit-tracker/create-habit-item";
+import EndedHabitsSection from "@/components/habit-tracker/ended-habits-section";
 
 /* PLUGINS */
 import { DragDropProvider, DragOverlay } from "@dnd-kit/react";
@@ -69,6 +70,11 @@ const HabitGrid = ({ board_id, habits, logs, year, month_num, days_count, today_
 		}
 	}
 
+	/* A habit is "ended" once its deadline is strictly before today; ended habits drop out of the sortable grid into a collapsed section. Deadline-less habits run forever. */
+	const isEnded = (habit: Habit) => !!habit.deadline && !!today_iso && habit.deadline < today_iso;
+	const active_habits = ordered_habits.filter((habit) => !isEnded(habit));
+	const ended_habits = ordered_habits.filter((habit) => isEnded(habit));
+
 	/**
 	 * DOCU: Snapshots the current habit order before dragging starts for rollback on cancel. <br>
 	 * Triggered: When a habit card starts being dragged. <br>
@@ -86,7 +92,11 @@ const HabitGrid = ({ board_id, habits, logs, year, month_num, days_count, today_
 	 * @author Jhones
 	 */
 	const handleDragOver: React.ComponentProps<typeof DragDropProvider>["onDragOver"] = (event) => {
-		setOrderedHabits((prev) => move(prev, event));
+		setOrderedHabits((prev) => {
+			const active = prev.filter((habit) => !isEnded(habit));
+			const ended = prev.filter((habit) => isEnded(habit));
+			return [...move(active, event), ...ended];
+		});
 	};
 
 	/**
@@ -114,7 +124,7 @@ const HabitGrid = ({ board_id, habits, logs, year, month_num, days_count, today_
 	return (
 		<DragDropProvider onDragStart={handleDragStart} onDragOver={handleDragOver} onDragEnd={handleDragEnd}>
 			<div className="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-[16]">
-				{ordered_habits.map((habit, index) => (
+				{active_habits.map((habit, index) => (
 					<HabitCard
 						key={habit.id}
 						habit={habit}
@@ -133,6 +143,27 @@ const HabitGrid = ({ board_id, habits, logs, year, month_num, days_count, today_
 				))}
 				<CreateHabitItem />
 			</div>
+
+			<EndedHabitsSection count={ended_habits.length}>
+				{ended_habits.map((habit, index) => (
+					<HabitCard
+						key={habit.id}
+						habit={habit}
+						index={active_habits.length + index}
+						year={year}
+						month_num={month_num}
+						days_count={days_count}
+						today_iso={today_iso}
+						logged_set={logged_set}
+						achieved={achieved_by_habit.get(habit.id) ?? 0}
+						stats={buildHabitStats(dates_by_habit.get(habit.id) ?? new Set<string>(), today_iso ?? "")}
+						is_disabled={toggling_habit_ids.has(habit.id)}
+						is_reordering={is_reordering}
+						is_locked
+						onToggle={onToggle}
+					/>
+				))}
+			</EndedHabitsSection>
 
 			<DragOverlay dropAnimation={null}>
 				{(source) => {

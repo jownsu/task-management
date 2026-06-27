@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Form, FormField, FormItem, FormLabel } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Button } from "@/components/ui/button";
 import ColorPicker from "@/components/ui/color-picker";
 
@@ -49,6 +50,7 @@ const EditHabitModal = () => {
 			board_id,
 			name: "",
 			description: "",
+			deadline: "",
 			theme: DEFAULT_COLUMN_THEME,
 			goal: 20
 		}
@@ -69,6 +71,7 @@ const EditHabitModal = () => {
 				board_id,
 				name: selected_habit.name,
 				description: selected_habit.description ?? "",
+				deadline: selected_habit.deadline ?? "",
 				theme: selected_habit.theme,
 				goal: selected_habit.goal
 			});
@@ -117,6 +120,24 @@ const EditHabitModal = () => {
 										className="h-[80]"
 										maxLength={MAX_DESCRIPTION_LENGTH}
 										error={errors.description?.message}
+									/>
+								</FormItem>
+							)}
+						/>
+
+						<FormField
+							control={form.control}
+							name="deadline"
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Deadline (optional)</FormLabel>
+									<DatePicker
+										value={field.value ?? ""}
+										onChange={field.onChange}
+										disabled={isPending}
+										disable_past
+										placeholder="No deadline"
+										error={errors.deadline?.message}
 									/>
 								</FormItem>
 							)}

@@ -31,7 +31,7 @@ export const useAddHabit = (callback?: CallbackResponse) => {
 		mutationFn: (payload: AddHabitSchema) => executeAction(addHabitAction(payload)),
 		onSuccess: (response) => {
 			if (response) {
-				const new_habit: Habit = { id: response.id, name: response.name, description: response.description, theme: response.theme, goal: response.goal };
+				const new_habit: Habit = { id: response.id, name: response.name, description: response.description, deadline: response.deadline, theme: response.theme, goal: response.goal };
 
 				queryClient.setQueryData<Board>([...CACHE_KEY_HABIT_TRACKER_BOARD, response.board_id], (board) => {
 					if (!board) return board;
@@ -73,7 +73,7 @@ export const useEditHabit = (callback?: CallbackResponse) => {
 					return {
 						...board,
 						habits: (board.habits ?? []).map((habit) =>
-							habit.id === response.id ? { id: response.id, name: response.name, description: response.description, theme: response.theme, goal: response.goal } : habit
+							habit.id === response.id ? { id: response.id, name: response.name, description: response.description, deadline: response.deadline, theme: response.theme, goal: response.goal } : habit
 						)
 					};
 				});
