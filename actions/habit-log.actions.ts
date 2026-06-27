@@ -11,19 +11,15 @@ import { toggle_habit_log_schema } from "@/schema/board-schema";
 import type { HabitLog } from "@/types";
 
 /**
- * DOCU: Fetches all habit logs for a board within a given year/month. Date strings are returned as `YYYY-MM-DD`. <br>
- * Triggered: When the habit-tracker board renders or the visible month changes. <br>
- * Last Updated: April 25, 2026
+ * DOCU: Fetches the board's full habit-log history. Date strings are returned as `YYYY-MM-DD`. The client filters to the visible month for the calendar and uses the whole set for streak/rate stats. <br>
+ * Triggered: When the habit-tracker board renders. <br>
+ * Last Updated: June 27, 2026
  * @author Jhones
  */
-export async function getHabitLogsForBoard(board_id: string, year: number, month_num: number): Promise<HabitLog[]> {
-	const start_date = new Date(Date.UTC(year, month_num - 1, 1));
-	const end_date = new Date(Date.UTC(year, month_num, 1));
-
+export async function getHabitLogsForBoard(board_id: string): Promise<HabitLog[]> {
 	const logs = await prisma.habitLog.findMany({
 		where: {
-			habit: { boardId: board_id },
-			date: { gte: start_date, lt: end_date }
+			habit: { boardId: board_id }
 		},
 		select: { habitId: true, date: true }
 	});

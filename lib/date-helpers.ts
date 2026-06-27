@@ -77,6 +77,18 @@ export function addMonths(year_month: string, delta: number): string {
 }
 
 /**
+ * DOCU: Shifts a `YYYY-MM-DD` date string by a number of days (negative steps back) and returns the new `YYYY-MM-DD`. Uses UTC so it never drifts across DST boundaries. <br>
+ * Triggered: When walking days backward to compute habit streaks and the 30-day rate. <br>
+ * Last Updated: June 27, 2026
+ * @author Jhones
+ */
+export function shiftDate(iso: string, delta: number): string {
+	const [year, month, day] = iso.split("-").map(Number);
+	const date = new Date(Date.UTC(year, month - 1, day + delta));
+	return date.toISOString().slice(0, 10);
+}
+
+/**
  * DOCU: Returns the weekday letter (M/T/W/T/F/S/S) for a given year/month/day. Day-of-week index is 0=Sun, 1=Mon, ..., 6=Sat. <br>
  * Triggered: When rendering the day-letter row of the habit grid header. <br>
  * Last Updated: April 25, 2026

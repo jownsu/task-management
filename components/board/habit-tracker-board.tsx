@@ -41,8 +41,8 @@ const HabitTrackerBoard = () => {
 	const today_iso = formatLocalDate(new Date());
 
 	const { board } = useGetHabitTrackerBoard(board_id);
-	const { logs } = useGetHabitLogs(board_id, year, month_num);
-	const { toggleHabitLog } = useToggleHabitLog(board_id, year, month_num);
+	const { logs } = useGetHabitLogs(board_id);
+	const { toggleHabitLog } = useToggleHabitLog(board_id);
 
 	const [toggling_habit_ids, setTogglingHabitIds] = useState<Set<string>>(new Set());
 

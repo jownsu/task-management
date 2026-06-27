@@ -14,6 +14,9 @@ import { move } from "@dnd-kit/helpers";
 /* MUTATIONS */
 import { useReorderHabit } from "@/hooks/mutations/habit.mutation";
 
+/* UTILITIES */
+import { buildHabitStats } from "@/lib/habit-stats";
+
 /* TYPES */
 import { Habit, HabitLog } from "@/types";
 
@@ -45,10 +48,25 @@ const HabitGrid = ({ board_id, habits, logs, year, month_num, days_count, today_
 		setOrderedHabits(habits);
 	}, [habits]);
 
-	const logged_set = new Set(logs.map((log) => `${log.habitId}-${log.date}`));
+	/* logs holds the board's full history; the calendar only needs the visible month, the stats need everything. */
+	const month_prefix = `${year}-${String(month_num).padStart(2, "0")}-`;
+	const logged_set = new Set<string>();
+	const dates_by_habit = new Map<string, Set<string>>();
 	const achieved_by_habit = new Map<string, number>();
+
 	for (const log of logs) {
-		achieved_by_habit.set(log.habitId, (achieved_by_habit.get(log.habitId) ?? 0) + 1);
+		logged_set.add(`${log.habitId}-${log.date}`);
+
+		let dates = dates_by_habit.get(log.habitId);
+		if (!dates) {
+			dates = new Set<string>();
+			dates_by_habit.set(log.habitId, dates);
+		}
+		dates.add(log.date);
+
+		if (log.date.startsWith(month_prefix)) {
+			achieved_by_habit.set(log.habitId, (achieved_by_habit.get(log.habitId) ?? 0) + 1);
+		}
 	}
 
 	/**
@@ -107,6 +125,7 @@ const HabitGrid = ({ board_id, habits, logs, year, month_num, days_count, today_
 						today_iso={today_iso}
 						logged_set={logged_set}
 						achieved={achieved_by_habit.get(habit.id) ?? 0}
+						stats={buildHabitStats(dates_by_habit.get(habit.id) ?? new Set<string>(), today_iso ?? "")}
 						is_disabled={toggling_habit_ids.has(habit.id)}
 						is_reordering={is_reordering}
 						onToggle={onToggle}
@@ -130,6 +149,7 @@ const HabitGrid = ({ board_id, habits, logs, year, month_num, days_count, today_
 							today_iso={today_iso}
 							logged_set={logged_set}
 							achieved={achieved_by_habit.get(habit.id) ?? 0}
+							stats={buildHabitStats(dates_by_habit.get(habit.id) ?? new Set<string>(), today_iso ?? "")}
 							is_disabled={false}
 							is_reordering={false}
 							onToggle={onToggle}

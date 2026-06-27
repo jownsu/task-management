@@ -10,6 +10,7 @@ import { useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Form, FormField, FormItem, FormLabel } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import ColorPicker from "@/components/ui/color-picker";
 
@@ -27,7 +28,7 @@ import { useBoardStore } from "@/store/board.store";
 import { useEditHabit } from "@/hooks/mutations/habit.mutation";
 
 /* CONSTANTS */
-import { DEFAULT_COLUMN_THEME } from "@/constants";
+import { DEFAULT_COLUMN_THEME, MAX_TITLE_LENGTH, MAX_DESCRIPTION_LENGTH } from "@/constants";
 
 /**
  * DOCU: Single-habit edit modal. Reads board_id from URL params and the target habit from the board store. Submits to editHabitAction. <br>
@@ -47,6 +48,7 @@ const EditHabitModal = () => {
 			id: "",
 			board_id,
 			name: "",
+			description: "",
 			theme: DEFAULT_COLUMN_THEME,
 			goal: 20
 		}
@@ -66,6 +68,7 @@ const EditHabitModal = () => {
 				id: selected_habit.id,
 				board_id,
 				name: selected_habit.name,
+				description: selected_habit.description ?? "",
 				theme: selected_habit.theme,
 				goal: selected_habit.goal
 			});
@@ -95,7 +98,25 @@ const EditHabitModal = () => {
 										{...field}
 										type="text"
 										placeholder="e.g. Journal"
+										maxLength={MAX_TITLE_LENGTH}
 										error={errors.name?.message}
+									/>
+								</FormItem>
+							)}
+						/>
+
+						<FormField
+							control={form.control}
+							name="description"
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Description (optional)</FormLabel>
+									<Textarea
+										{...field}
+										placeholder="e.g. Write three lines before bed."
+										className="h-[80]"
+										maxLength={MAX_DESCRIPTION_LENGTH}
+										error={errors.description?.message}
 									/>
 								</FormItem>
 							)}

@@ -26,7 +26,7 @@ import { useBoardStore } from "@/store/board.store";
 import { useCreateBoard } from "@/hooks/mutations/board.mutation";
 
 /* CONSTANTS */
-import { DEFAULT_COLUMN_THEME } from "@/constants";
+import { DEFAULT_COLUMN_THEME, MAX_TITLE_LENGTH } from "@/constants";
 
 const BOARD_FIELDS: Record<BoardType, React.ComponentType<{ disabled?: boolean }>> = {
 	TASK_MANAGEMENT: TaskManagementFields,
@@ -122,6 +122,7 @@ const CreateBoardmodal = () => {
 										{...field}
 										type="text"
 										placeholder="e.g. Web Design"
+										maxLength={MAX_TITLE_LENGTH}
 										error={errors.name?.message}
 									/>
 								</FormItem>

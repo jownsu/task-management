@@ -24,7 +24,7 @@ import { IoIosClose } from "react-icons/io";
 import { MdDragIndicator } from "react-icons/md";
 
 /* CONSTANTS */
-import { DEFAULT_COLUMN_THEME } from "@/constants";
+import { DEFAULT_COLUMN_THEME, MAX_TITLE_LENGTH } from "@/constants";
 
 interface Props {
 	disabled?: boolean;
@@ -111,7 +111,7 @@ const TaskManagementFields = ({ disabled }: Props) => {
 													/>
 												)}
 											/>
-											<Input {...field} defaultValue={field.value} value={undefined} type="text" placeholder="e.g. Done" error={errors.columns?.[field_index]?.name?.message} floating_error />
+											<Input {...field} defaultValue={field.value} value={undefined} type="text" placeholder="e.g. Done" maxLength={MAX_TITLE_LENGTH} error={errors.columns?.[field_index]?.name?.message} floating_error />
 											<button type="button" className="cursor-pointer t-[32] hover:text-destructive text-medium-grey duration-200 translate-x-2.5" onClick={() => remove(field_index)}>
 												<IoIosClose />
 											</button>

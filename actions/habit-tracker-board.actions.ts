@@ -45,6 +45,7 @@ export const editHabitTrackerBoard = authActionClient
 
 			for (const habit of habits) {
 				if (habit.id && !habit.is_new) {
+					/* Description is intentionally untouched here — it's edited via the per-habit modal, not the board editor. */
 					await tx.habit.update({
 						where: { id: habit.id },
 						data: { name: habit.name, theme: habit.theme, goal: habit.goal }
@@ -77,6 +78,7 @@ export const editHabitTrackerBoard = authActionClient
 			habits: sortByIdOrder(board.habits, board.habitOrder).map((habit) => ({
 				id: habit.id,
 				name: habit.name,
+				description: habit.description,
 				theme: habit.theme,
 				goal: habit.goal
 			}))
@@ -108,6 +110,7 @@ export async function getHabitTrackerBoardById(board_id: string): Promise<Board 
 		habits: sortByIdOrder(board.habits, board.habitOrder).map((habit) => ({
 			id: habit.id,
 			name: habit.name,
+			description: habit.description,
 			theme: habit.theme,
 			goal: habit.goal
 		}))
@@ -123,11 +126,11 @@ export async function getHabitTrackerBoardById(board_id: string): Promise<Board 
 export const addHabitAction = authActionClient
 	.schema(add_habit_schema)
 	.action(async ({ parsedInput, ctx }) => {
-		const { board_id, name, theme, goal } = parsedInput;
+		const { board_id, name, description, theme, goal } = parsedInput;
 
 		const habit = await prisma.$transaction(async (tx) => {
 			const new_habit = await tx.habit.create({
-				data: { name, theme, goal, boardId: board_id }
+				data: { name, description: description ?? null, theme, goal, boardId: board_id }
 			});
 
 			await tx.board.update({
@@ -141,6 +144,7 @@ export const addHabitAction = authActionClient
 		return {
 			id: habit.id,
 			name: habit.name,
+			description: habit.description,
 			theme: habit.theme,
 			goal: habit.goal,
 			board_id
@@ -171,7 +175,7 @@ export const reorderHabitAction = authActionClient
 export const editHabitAction = authActionClient
 	.schema(edit_habit_schema)
 	.action(async ({ parsedInput, ctx }) => {
-		const { id, board_id, name, theme, goal } = parsedInput;
+		const { id, board_id, name, description, theme, goal } = parsedInput;
 
 		const board = await prisma.board.findUnique({
 			where: { id: board_id, userId: ctx.userId },
@@ -182,12 +186,13 @@ export const editHabitAction = authActionClient
 
 		const habit = await prisma.habit.update({
 			where: { id, boardId: board_id },
-			data: { name, theme, goal }
+			data: { name, description: description ?? null, theme, goal }
 		});
 
 		return {
 			id: habit.id,
 			name: habit.name,
+			description: habit.description,
 			theme: habit.theme,
 			goal: habit.goal,
 			board_id

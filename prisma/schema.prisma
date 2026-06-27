@@ -151,10 +151,11 @@ model Tag {
 }
 
 model Habit {
-  id        String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name      String
-  theme     String     @default("#635FC7")
-  goal      Int        @default(0)
+  id          String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String
+  description String?
+  theme       String     @default("#635FC7")
+  goal        Int        @default(0)
   boardId   String     @db.Uuid
   board     Board      @relation(fields: [boardId], references: [id], onDelete: Cascade)
   logs      HabitLog[]
