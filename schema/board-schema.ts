@@ -94,6 +94,11 @@ export const edit_habit_schema = z.object({
 	goal: z.coerce.number().int().min(0, "Goal must be 0 or more").default(20)
 });
 
+export const delete_habit_schema = z.object({
+	id: z.string().uuid(),
+	board_id: z.string().uuid()
+});
+
 export const toggle_habit_log_schema = z.object({
 	habit_id: z.string().uuid(),
 	date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date"),
@@ -113,4 +118,5 @@ export type ReorderBoardSchema = z.infer<typeof reorder_board_schema>;
 export type ReorderHabitSchema = z.infer<typeof reorder_habit_schema>;
 export type AddHabitSchema = z.infer<typeof add_habit_schema>;
 export type EditHabitSchema = z.infer<typeof edit_habit_schema>;
+export type DeleteHabitSchema = z.infer<typeof delete_habit_schema>;
 export type ToggleHabitLogSchema = z.infer<typeof toggle_habit_log_schema>;
