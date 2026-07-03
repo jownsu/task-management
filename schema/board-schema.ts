@@ -4,7 +4,7 @@ import { z } from "zod";
 import { MAX_BOARD_TAGS } from "@/schema/tag-schema";
 
 /* CONSTANTS */
-import { MAX_TITLE_LENGTH, MAX_DESCRIPTION_LENGTH } from "@/constants";
+import { MAX_TITLE_LENGTH, MAX_DESCRIPTION_LENGTH, MAX_TASK_HABIT_TITLE_LENGTH, MAX_TASK_HABIT_DESCRIPTION_LENGTH } from "@/constants";
 
 export const MAX_COLUMNS = 10;
 export const MAX_HABITS = 10;
@@ -16,8 +16,8 @@ export const board_type_schema = z.enum(BOARD_TYPES);
 const deadline_field = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date").or(z.literal("")).optional();
 
 export const habit_schema = z.object({
-	name: z.string().min(1, "Can't be empty").max(MAX_TITLE_LENGTH, `Must be ${MAX_TITLE_LENGTH} characters or less`),
-	description: z.string().max(MAX_DESCRIPTION_LENGTH, `Must be ${MAX_DESCRIPTION_LENGTH} characters or less`).optional(),
+	name: z.string().min(1, "Can't be empty").max(MAX_TASK_HABIT_TITLE_LENGTH, `Must be ${MAX_TASK_HABIT_TITLE_LENGTH} characters or less`),
+	description: z.string().max(MAX_TASK_HABIT_DESCRIPTION_LENGTH, `Must be ${MAX_TASK_HABIT_DESCRIPTION_LENGTH} characters or less`).optional(),
 	deadline: deadline_field,
 	theme: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Invalid hex color").default("#635FC7"),
 	goal: z.coerce.number().int().min(0, "Goal must be 0 or more").default(0)
@@ -55,7 +55,7 @@ export const edit_habit_board_schema = z.object({
 	name: z.string().min(1, "Name is required").max(MAX_TITLE_LENGTH, `Must be ${MAX_TITLE_LENGTH} characters or less`),
 	habits: z.array(z.object({
 		id: z.string().optional(),
-		name: z.string().min(1, "Can't be empty").max(MAX_TITLE_LENGTH, `Must be ${MAX_TITLE_LENGTH} characters or less`),
+		name: z.string().min(1, "Can't be empty").max(MAX_TASK_HABIT_TITLE_LENGTH, `Must be ${MAX_TASK_HABIT_TITLE_LENGTH} characters or less`),
 		theme: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Invalid hex color").default("#635FC7"),
 		goal: z.coerce.number().int().min(0, "Goal must be 0 or more").default(0),
 		is_new: z.boolean().default(false).optional()
@@ -77,8 +77,8 @@ export const reorder_habit_schema = z.object({
 
 export const add_habit_schema = z.object({
 	board_id: z.string().uuid(),
-	name: z.string().min(1, "Name is required").max(MAX_TITLE_LENGTH, `Must be ${MAX_TITLE_LENGTH} characters or less`),
-	description: z.string().max(MAX_DESCRIPTION_LENGTH, `Must be ${MAX_DESCRIPTION_LENGTH} characters or less`).optional(),
+	name: z.string().min(1, "Name is required").max(MAX_TASK_HABIT_TITLE_LENGTH, `Must be ${MAX_TASK_HABIT_TITLE_LENGTH} characters or less`),
+	description: z.string().max(MAX_TASK_HABIT_DESCRIPTION_LENGTH, `Must be ${MAX_TASK_HABIT_DESCRIPTION_LENGTH} characters or less`).optional(),
 	deadline: deadline_field,
 	theme: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Invalid hex color").default("#635FC7"),
 	goal: z.coerce.number().int().min(0, "Goal must be 0 or more").default(20)
@@ -87,8 +87,8 @@ export const add_habit_schema = z.object({
 export const edit_habit_schema = z.object({
 	id: z.string().uuid(),
 	board_id: z.string().uuid(),
-	name: z.string().min(1, "Name is required").max(MAX_TITLE_LENGTH, `Must be ${MAX_TITLE_LENGTH} characters or less`),
-	description: z.string().max(MAX_DESCRIPTION_LENGTH, `Must be ${MAX_DESCRIPTION_LENGTH} characters or less`).optional(),
+	name: z.string().min(1, "Name is required").max(MAX_TASK_HABIT_TITLE_LENGTH, `Must be ${MAX_TASK_HABIT_TITLE_LENGTH} characters or less`),
+	description: z.string().max(MAX_TASK_HABIT_DESCRIPTION_LENGTH, `Must be ${MAX_TASK_HABIT_DESCRIPTION_LENGTH} characters or less`).optional(),
 	deadline: deadline_field,
 	theme: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Invalid hex color").default("#635FC7"),
 	goal: z.coerce.number().int().min(0, "Goal must be 0 or more").default(20)

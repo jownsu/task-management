@@ -29,7 +29,7 @@ import { useBoardStore } from "@/store/board.store";
 import { useEditHabit } from "@/hooks/mutations/habit.mutation";
 
 /* CONSTANTS */
-import { DEFAULT_COLUMN_THEME, MAX_TITLE_LENGTH, MAX_DESCRIPTION_LENGTH } from "@/constants";
+import { DEFAULT_COLUMN_THEME, MAX_TASK_HABIT_TITLE_LENGTH, MAX_TASK_HABIT_DESCRIPTION_LENGTH } from "@/constants";
 
 /**
  * DOCU: Single-habit edit modal. Reads board_id from URL params and the target habit from the board store. Submits to editHabitAction. <br>
@@ -101,7 +101,7 @@ const EditHabitModal = () => {
 										{...field}
 										type="text"
 										placeholder="e.g. Journal"
-										maxLength={MAX_TITLE_LENGTH}
+										maxLength={MAX_TASK_HABIT_TITLE_LENGTH}
 										error={errors.name?.message}
 									/>
 								</FormItem>
@@ -118,7 +118,7 @@ const EditHabitModal = () => {
 										{...field}
 										placeholder="e.g. Write three lines before bed."
 										className="h-[80]"
-										maxLength={MAX_DESCRIPTION_LENGTH}
+										maxLength={MAX_TASK_HABIT_DESCRIPTION_LENGTH}
 										error={errors.description?.message}
 									/>
 								</FormItem>
