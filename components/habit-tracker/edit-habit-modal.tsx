@@ -189,6 +189,10 @@ const EditHabitModal = () => {
 										min={0}
 										max={MAX_HABIT_REST_DAYS}
 										placeholder="0"
+										onChange={(event) => {
+											const value = event.target.value;
+											field.onChange(value === "" ? "" : Math.min(MAX_HABIT_REST_DAYS, Math.max(0, Math.floor(Number(value) || 0))));
+										}}
 										error={errors.max_consecutive_skips?.message}
 									/>
 								</FormItem>
