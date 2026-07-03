@@ -173,13 +173,13 @@ const ViewTaskModal = () => {
 			<DialogContent>
 				<div className="flex flex-col gap-[24]">
 					<div className="flex">
-						<div className="flex-1 flex items-start gap-[12]">
+						<div className="flex-1 flex items-start gap-[12] min-w-0">
 							{selected_task?.isCompleted && (
 								<span className="text-success mt-[4]">
 									<MdCheckCircle size={20} />
 								</span>
 							)}
-							<DialogTitle className={cn("text-h-lg flex-1", selected_task?.isCompleted && "line-through opacity-50")}>{selected_task?.title}</DialogTitle>
+							<DialogTitle className={cn("text-h-lg flex-1 min-w-0 break-words", selected_task?.isCompleted && "line-through opacity-50")}>{selected_task?.title}</DialogTitle>
 						</div>
 						<ActionOptions
 							name="Task"
@@ -193,7 +193,7 @@ const ViewTaskModal = () => {
 					</div>
 
 					{selected_task?.description ? (
-						<DialogDescription className="!text-b-lg text-medium-grey">
+						<DialogDescription className="!text-b-lg text-medium-grey break-words">
 							{selected_task.description}
 						</DialogDescription>
 					) : (
@@ -207,7 +207,7 @@ const ViewTaskModal = () => {
 							{selected_task.tags.map((tag) => (
 								<span
 									key={tag.id}
-									className="t-[11] font-bold px-[10] py-[3] rounded-full"
+									className="t-[11] font-bold px-[10] py-[3] rounded-full break-words"
 									style={{
 										backgroundColor: tag.color,
 										color: getContrastColor(tag.color)
@@ -245,7 +245,7 @@ const ViewTaskModal = () => {
 												>
 													<Checkbox checked={subtask.isCompleted} />
 													<span
-														className={cn("t-[12] font-bold dark:text-white", {
+														className={cn("t-[12] font-bold dark:text-white min-w-0 break-words", {
 															["line-through opacity-50"]: subtask.isCompleted,
 														})}
 													>
@@ -268,7 +268,7 @@ const ViewTaskModal = () => {
 													<div className="px-[12] py-[16] bg-background flex gap-[16] flex-1 min-w-0">
 														<Checkbox checked={subtask.isCompleted} />
 														<span
-															className={cn("t-[12] font-bold dark:text-white", {
+															className={cn("t-[12] font-bold dark:text-white min-w-0 break-words", {
 																["line-through opacity-50"]: subtask.isCompleted,
 															})}
 														>

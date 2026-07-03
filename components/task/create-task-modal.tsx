@@ -253,7 +253,7 @@ const CreateTaskModal = () => {
 												key={tag.id}
 												type="button"
 												className={cn(
-													"t-[11] font-bold px-[10] py-[3] rounded-full cursor-pointer transition-all",
+													"t-[11] font-bold px-[10] py-[3] rounded-full break-words cursor-pointer transition-all",
 													is_selected && "ring-2 ring-offset-2 ring-primary dark:ring-offset-dark-grey",
 													is_limit_reached && "opacity-30 cursor-not-allowed"
 												)}

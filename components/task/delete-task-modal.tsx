@@ -69,7 +69,7 @@ const DeleteTaskModal = () => {
 					</DialogTitle>
 				</DialogHeader>
 
-				<DialogDescription>
+				<DialogDescription className="break-words">
 					Are you sure you want to delete the &apos;{selected_task?.title}&apos;
 					task and its subtasks? This action cannot be reversed.
 				</DialogDescription>
