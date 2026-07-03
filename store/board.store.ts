@@ -11,6 +11,7 @@ interface Modals {
 	delete_board: boolean;
 	add_habit: boolean;
 	edit_habit: boolean;
+	delete_habit: boolean;
 }
 
 interface BoardStore {
@@ -29,7 +30,8 @@ export const useBoardStore = create<BoardStore>()((set) => ({
 		edit_tags: false,
 		delete_board: false,
 		add_habit: false,
-		edit_habit: false
+		edit_habit: false,
+		delete_habit: false
 	},
 	selected_board: null,
 	selected_habit: null,

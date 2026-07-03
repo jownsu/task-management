@@ -20,7 +20,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 
 /* SCHEMA */
-import { add_habit_schema, AddHabitSchema } from "@/schema/board-schema";
+import { add_habit_schema, AddHabitSchema, MAX_HABIT_REST_DAYS } from "@/schema/board-schema";
 
 /* STORE */
 import { useBoardStore } from "@/store/board.store";
@@ -29,7 +29,7 @@ import { useBoardStore } from "@/store/board.store";
 import { useAddHabit } from "@/hooks/mutations/habit.mutation";
 
 /* CONSTANTS */
-import { DEFAULT_COLUMN_THEME, MAX_TITLE_LENGTH, MAX_DESCRIPTION_LENGTH } from "@/constants";
+import { DEFAULT_COLUMN_THEME, MAX_TASK_HABIT_TITLE_LENGTH, MAX_TASK_HABIT_DESCRIPTION_LENGTH } from "@/constants";
 
 /**
  * DOCU: Single-habit creation modal. Reads board_id from the URL params; submits to addHabitAction. <br>
@@ -50,7 +50,8 @@ const AddHabitModal = () => {
 			description: "",
 			deadline: "",
 			theme: DEFAULT_COLUMN_THEME,
-			goal: 20
+			goal: 20,
+			max_consecutive_skips: 0
 		}
 	});
 
@@ -64,7 +65,7 @@ const AddHabitModal = () => {
 
 	useEffect(() => {
 		if (modals.add_habit) {
-			form.reset({ board_id, name: "", description: "", deadline: "", theme: DEFAULT_COLUMN_THEME, goal: 20 });
+			form.reset({ board_id, name: "", description: "", deadline: "", theme: DEFAULT_COLUMN_THEME, goal: 20, max_consecutive_skips: 0 });
 		}
 	}, [modals.add_habit, board_id, form]);
 
@@ -91,7 +92,7 @@ const AddHabitModal = () => {
 										{...field}
 										type="text"
 										placeholder="e.g. Journal"
-										maxLength={MAX_TITLE_LENGTH}
+										maxLength={MAX_TASK_HABIT_TITLE_LENGTH}
 										error={errors.name?.message}
 									/>
 								</FormItem>
@@ -108,7 +109,7 @@ const AddHabitModal = () => {
 										{...field}
 										placeholder="e.g. Write three lines before bed."
 										className="h-[80]"
-										maxLength={MAX_DESCRIPTION_LENGTH}
+										maxLength={MAX_TASK_HABIT_DESCRIPTION_LENGTH}
 										error={errors.description?.message}
 									/>
 								</FormItem>
@@ -160,6 +161,28 @@ const AddHabitModal = () => {
 										min={0}
 										placeholder="20"
 										error={errors.goal?.message}
+									/>
+								</FormItem>
+							)}
+						/>
+
+						<FormField
+							control={form.control}
+							name="max_consecutive_skips"
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Max rest days in a row (0 = unlimited, max {MAX_HABIT_REST_DAYS})</FormLabel>
+									<Input
+										{...field}
+										type="number"
+										min={0}
+										max={MAX_HABIT_REST_DAYS}
+										placeholder="0"
+										onChange={(event) => {
+											const value = event.target.value;
+											field.onChange(value === "" ? "" : Math.min(MAX_HABIT_REST_DAYS, Math.max(0, Math.floor(Number(value) || 0))));
+										}}
+										error={errors.max_consecutive_skips?.message}
 									/>
 								</FormItem>
 							)}

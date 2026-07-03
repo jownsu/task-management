@@ -6,7 +6,7 @@ import { authActionClient } from "@/lib/safe-action";
 import { sortByIdOrder } from "@/lib/helpers";
 
 /* SCHEMA */
-import { add_habit_schema, edit_habit_board_schema, edit_habit_schema, reorder_habit_schema } from "@/schema/board-schema";
+import { add_habit_schema, delete_habit_schema, edit_habit_board_schema, edit_habit_schema, reorder_habit_schema } from "@/schema/board-schema";
 
 /* TYPES */
 import { Board } from "@/types";
@@ -81,7 +81,8 @@ export const editHabitTrackerBoard = authActionClient
 				description: habit.description,
 				deadline: habit.deadline ? habit.deadline.toISOString().slice(0, 10) : null,
 				theme: habit.theme,
-				goal: habit.goal
+				goal: habit.goal,
+				maxConsecutiveSkips: habit.maxConsecutiveSkips
 			}))
 		};
 	});
@@ -114,7 +115,8 @@ export async function getHabitTrackerBoardById(board_id: string): Promise<Board 
 			description: habit.description,
 			deadline: habit.deadline ? habit.deadline.toISOString().slice(0, 10) : null,
 			theme: habit.theme,
-			goal: habit.goal
+			goal: habit.goal,
+			maxConsecutiveSkips: habit.maxConsecutiveSkips
 		}))
 	};
 }
@@ -128,11 +130,11 @@ export async function getHabitTrackerBoardById(board_id: string): Promise<Board 
 export const addHabitAction = authActionClient
 	.schema(add_habit_schema)
 	.action(async ({ parsedInput, ctx }) => {
-		const { board_id, name, description, deadline, theme, goal } = parsedInput;
+		const { board_id, name, description, deadline, theme, goal, max_consecutive_skips } = parsedInput;
 
 		const habit = await prisma.$transaction(async (tx) => {
 			const new_habit = await tx.habit.create({
-				data: { name, description: description ?? null, deadline: deadline ? new Date(deadline) : null, theme, goal, boardId: board_id }
+				data: { name, description: description ?? null, deadline: deadline ? new Date(deadline) : null, theme, goal, maxConsecutiveSkips: max_consecutive_skips, boardId: board_id }
 			});
 
 			await tx.board.update({
@@ -150,6 +152,7 @@ export const addHabitAction = authActionClient
 			deadline: habit.deadline ? habit.deadline.toISOString().slice(0, 10) : null,
 			theme: habit.theme,
 			goal: habit.goal,
+			maxConsecutiveSkips: habit.maxConsecutiveSkips,
 			board_id
 		};
 	});
@@ -178,7 +181,7 @@ export const reorderHabitAction = authActionClient
 export const editHabitAction = authActionClient
 	.schema(edit_habit_schema)
 	.action(async ({ parsedInput, ctx }) => {
-		const { id, board_id, name, description, deadline, theme, goal } = parsedInput;
+		const { id, board_id, name, description, deadline, theme, goal, max_consecutive_skips } = parsedInput;
 
 		const board = await prisma.board.findUnique({
 			where: { id: board_id, userId: ctx.userId },
@@ -189,7 +192,7 @@ export const editHabitAction = authActionClient
 
 		const habit = await prisma.habit.update({
 			where: { id, boardId: board_id },
-			data: { name, description: description ?? null, deadline: deadline ? new Date(deadline) : null, theme, goal }
+			data: { name, description: description ?? null, deadline: deadline ? new Date(deadline) : null, theme, goal, maxConsecutiveSkips: max_consecutive_skips }
 		});
 
 		return {
@@ -199,6 +202,36 @@ export const editHabitAction = authActionClient
 			deadline: habit.deadline ? habit.deadline.toISOString().slice(0, 10) : null,
 			theme: habit.theme,
 			goal: habit.goal,
+			maxConsecutiveSkips: habit.maxConsecutiveSkips,
 			board_id
 		};
+	});
+
+/**
+ * DOCU: Deletes a single habit (its logs cascade at the DB level) and removes it from the board's habitOrder. Verifies board ownership before mutating. <br>
+ * Triggered: On confirming the Delete Habit dialog. <br>
+ * Last Updated: July 03, 2026
+ * @author Jhones
+ */
+export const deleteHabitAction = authActionClient
+	.schema(delete_habit_schema)
+	.action(async ({ parsedInput, ctx }) => {
+		const { id, board_id } = parsedInput;
+
+		const board = await prisma.board.findUnique({
+			where: { id: board_id, userId: ctx.userId },
+			select: { habitOrder: true }
+		});
+
+		if (!board) throw new Error("Board not found");
+
+		await prisma.$transaction(async (tx) => {
+			await tx.habit.delete({ where: { id, boardId: board_id } });
+			await tx.board.update({
+				where: { id: board_id },
+				data: { habitOrder: board.habitOrder.filter((habit_id) => habit_id !== id) }
+			});
+		});
+
+		return { id, board_id };
 	});

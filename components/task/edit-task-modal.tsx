@@ -34,7 +34,7 @@ import { task_schema, TaskSchemaType, MAX_SUBTASKS } from "@/schema/task-schema"
 
 /* CONSTANTS */
 import { MAX_TASK_TAGS } from "@/schema/tag-schema";
-import { MAX_TITLE_LENGTH, MAX_DESCRIPTION_LENGTH } from "@/constants";
+import { MAX_TITLE_LENGTH, MAX_TASK_HABIT_TITLE_LENGTH, MAX_TASK_HABIT_DESCRIPTION_LENGTH } from "@/constants";
 
 /* STORE */
 import { useTaskStore } from "@/store/task.store";
@@ -207,7 +207,7 @@ const EditTaskModal = () => {
 										{...field}
 										type="text"
 										placeholder="e.g. Take coffee break"
-										maxLength={MAX_TITLE_LENGTH}
+										maxLength={MAX_TASK_HABIT_TITLE_LENGTH}
 										error={errors.title?.message}
 									/>
 								</FormItem>
@@ -224,7 +224,7 @@ const EditTaskModal = () => {
 										{...field}
 										placeholder="e.g. It's always good to take a break. This 15 minute break will  recharge the batteries a little."
 										className="h-[112]"
-										maxLength={MAX_DESCRIPTION_LENGTH}
+										maxLength={MAX_TASK_HABIT_DESCRIPTION_LENGTH}
 										error={errors.description?.message}
 									/>
 								</FormItem>
@@ -243,7 +243,7 @@ const EditTaskModal = () => {
 												key={tag.id}
 												type="button"
 												className={cn(
-													"t-[11] font-bold px-[10] py-[3] rounded-full cursor-pointer transition-all",
+													"t-[11] font-bold px-[10] py-[3] rounded-full break-words cursor-pointer transition-all",
 													is_selected && "ring-2 ring-offset-2 ring-primary dark:ring-offset-dark-grey",
 													is_limit_reached && "opacity-30 cursor-not-allowed"
 												)}

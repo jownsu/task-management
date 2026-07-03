@@ -12,6 +12,9 @@ import { useTaskStore } from "@/store/task.store";
 /* MUTATIONS */
 import { useCreateTask } from "@/hooks/mutations/task.mutation";
 
+/* CONSTANTS */
+import { MAX_TASK_HABIT_TITLE_LENGTH } from "@/constants";
+
 /* ICONS */
 import { IoMdAdd } from "react-icons/io";
 import { MdOpenInFull } from "react-icons/md";
@@ -93,6 +96,7 @@ const QuickAddTask = ({ column_id }: Props) => {
 				value={title}
 				onChange={(e) => setTitle(e.target.value)}
 				onKeyDown={handleKeyDown}
+				maxLength={MAX_TASK_HABIT_TITLE_LENGTH}
 				placeholder="+ Add New Task"
 				disabled={isPending}
 				className="flex-1 bg-transparent text-h-md text-black dark:text-white placeholder:text-black/25 dark:placeholder:text-white/25 outline-none disabled:opacity-50"

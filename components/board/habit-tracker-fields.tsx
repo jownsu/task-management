@@ -24,7 +24,7 @@ import { IoIosClose } from "react-icons/io";
 import { MdDragIndicator } from "react-icons/md";
 
 /* CONSTANTS */
-import { DEFAULT_COLUMN_THEME, MAX_TITLE_LENGTH } from "@/constants";
+import { DEFAULT_COLUMN_THEME, MAX_TASK_HABIT_TITLE_LENGTH } from "@/constants";
 
 interface Props {
 	disabled?: boolean;
@@ -110,7 +110,7 @@ const HabitTrackerFields = ({ disabled }: Props) => {
 									control={form.control}
 									name={`habits.${field_index}.name`}
 									render={({ field }) => (
-										<Input {...field} defaultValue={field.value} value={undefined} type="text" placeholder="e.g. Journal" maxLength={MAX_TITLE_LENGTH} error={errors.habits?.[field_index]?.name?.message} floating_error />
+										<Input {...field} defaultValue={field.value} value={undefined} type="text" placeholder="e.g. Journal" maxLength={MAX_TASK_HABIT_TITLE_LENGTH} error={errors.habits?.[field_index]?.name?.message} floating_error />
 									)}
 								/>
 								<FormField
@@ -145,7 +145,7 @@ const HabitTrackerFields = ({ disabled }: Props) => {
 			</DragDropProvider>
 
 			{habits.length < MAX_HABITS && (
-				<Button type="button" variant="secondary" className="mt-[12]" onClick={() => append({ name: "", theme: DEFAULT_COLUMN_THEME, goal: 20 })} disabled={disabled}>
+				<Button type="button" variant="secondary" className="mt-[12]" onClick={() => append({ name: "", theme: DEFAULT_COLUMN_THEME, goal: 20, max_consecutive_skips: 0 })} disabled={disabled}>
 					<FaPlus /> Add New Habit
 				</Button>
 			)}

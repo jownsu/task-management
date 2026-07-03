@@ -137,7 +137,7 @@ const TaskItem = ({ task, column_id, index, disabled, is_completed_section }: Pr
 			</button>
 
 			<button
-				className={cn("group flex cursor-pointer flex-col gap-[8] text-left flex-1", isDragging && "opacity-0")}
+				className={cn("group flex cursor-pointer flex-col gap-[8] text-left flex-1 min-w-0", isDragging && "opacity-0")}
 				type="button"
 				onClick={() => {
 					setModal("view_task", true);
@@ -145,7 +145,7 @@ const TaskItem = ({ task, column_id, index, disabled, is_completed_section }: Pr
 				}}
 			>
 				<p className={cn(
-					"!text-h-md group-hover:text-primary dark:group-hover:text-primary text-black dark:text-white",
+					"!text-h-md break-words group-hover:text-primary dark:group-hover:text-primary text-black dark:text-white",
 					task.isCompleted && "line-through opacity-50"
 				)}>{task.title}</p>
 				{task?.subtasks?.length > 0 && (
@@ -158,7 +158,7 @@ const TaskItem = ({ task, column_id, index, disabled, is_completed_section }: Pr
 						{task.tags.map((tag) => (
 							<span
 								key={tag.id}
-								className="t-[11] font-bold px-[10] py-[3] rounded-full"
+								className="t-[11] font-bold px-[10] py-[3] rounded-full break-words"
 								style={{
 									backgroundColor: tag.color,
 									color: getContrastColor(tag.color)

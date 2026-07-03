@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 /* ACTIONS */
-import { addHabitAction, editHabitAction, reorderHabitAction } from "@/actions/habit-tracker-board.actions";
+import { addHabitAction, editHabitAction, deleteHabitAction, reorderHabitAction } from "@/actions/habit-tracker-board.actions";
 import { toggleHabitLogAction } from "@/actions/habit-log.actions";
 
 /* UTILITIES */
@@ -13,7 +13,7 @@ import { executeAction } from "@/lib/execute-action";
 import { CACHE_KEY_HABIT_TRACKER_BOARD, CACHE_KEY_HABIT_LOGS } from "@/constants/query-keys";
 
 /* SCHEMA */
-import { AddHabitSchema, EditHabitSchema, ReorderHabitSchema, ToggleHabitLogSchema } from "@/schema/board-schema";
+import { AddHabitSchema, EditHabitSchema, DeleteHabitSchema, ReorderHabitSchema, ToggleHabitLogSchema } from "@/schema/board-schema";
 
 /* TYPES */
 import { Board, CallbackResponse, Habit, HabitLog } from "@/types";
@@ -31,7 +31,7 @@ export const useAddHabit = (callback?: CallbackResponse) => {
 		mutationFn: (payload: AddHabitSchema) => executeAction(addHabitAction(payload)),
 		onSuccess: (response) => {
 			if (response) {
-				const new_habit: Habit = { id: response.id, name: response.name, description: response.description, deadline: response.deadline, theme: response.theme, goal: response.goal };
+				const new_habit: Habit = { id: response.id, name: response.name, description: response.description, deadline: response.deadline, theme: response.theme, goal: response.goal, maxConsecutiveSkips: response.maxConsecutiveSkips };
 
 				queryClient.setQueryData<Board>([...CACHE_KEY_HABIT_TRACKER_BOARD, response.board_id], (board) => {
 					if (!board) return board;
@@ -73,7 +73,7 @@ export const useEditHabit = (callback?: CallbackResponse) => {
 					return {
 						...board,
 						habits: (board.habits ?? []).map((habit) =>
-							habit.id === response.id ? { id: response.id, name: response.name, description: response.description, deadline: response.deadline, theme: response.theme, goal: response.goal } : habit
+							habit.id === response.id ? { id: response.id, name: response.name, description: response.description, deadline: response.deadline, theme: response.theme, goal: response.goal, maxConsecutiveSkips: response.maxConsecutiveSkips } : habit
 						)
 					};
 				});
@@ -89,6 +89,41 @@ export const useEditHabit = (callback?: CallbackResponse) => {
 	});
 
 	return { editHabit, ...rest };
+};
+
+/**
+ * DOCU: Deletes a single habit and removes it from the board cache and habit order. <br>
+ * Triggered: On confirming the Delete Habit dialog. <br>
+ * Last Updated: July 03, 2026
+ * @author Jhones
+ */
+export const useDeleteHabit = (callback?: CallbackResponse) => {
+	const queryClient = useQueryClient();
+
+	const { mutate: deleteHabit, ...rest } = useMutation({
+		mutationFn: (payload: DeleteHabitSchema) => executeAction(deleteHabitAction(payload)),
+		onSuccess: (response) => {
+			if (response) {
+				queryClient.setQueryData<Board>([...CACHE_KEY_HABIT_TRACKER_BOARD, response.board_id], (board) => {
+					if (!board) return board;
+					return {
+						...board,
+						habits: (board.habits ?? []).filter((habit) => habit.id !== response.id),
+						habitOrder: board.habitOrder.filter((habit_id) => habit_id !== response.id)
+					};
+				});
+
+				toast.success("Habit deleted successfully.");
+				callback?.onSuccess?.();
+			}
+		},
+		onError: () => {
+			toast.error("Something went wrong. Please try again.");
+			callback?.onError?.();
+		}
+	});
+
+	return { deleteHabit, ...rest };
 };
 
 /**

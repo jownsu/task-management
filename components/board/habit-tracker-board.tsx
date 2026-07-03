@@ -11,6 +11,7 @@ import EditHabitBoardModal from "@/components/board/edit-habit-board-modal";
 import DeleteBoardModal from "@/components/board/delete-board-modal";
 import AddHabitModal from "@/components/habit-tracker/add-habit-modal";
 import EditHabitModal from "@/components/habit-tracker/edit-habit-modal";
+import DeleteHabitModal from "@/components/habit-tracker/delete-habit-modal";
 import MonthPicker from "@/components/habit-tracker/month-picker";
 import HabitGrid from "@/components/habit-tracker/habit-grid";
 
@@ -95,6 +96,7 @@ const HabitTrackerBoard = () => {
 			<DeleteBoardModal />
 			<AddHabitModal />
 			<EditHabitModal />
+			<DeleteHabitModal />
 		</div>
 	);
 };

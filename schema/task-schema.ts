@@ -4,14 +4,14 @@ import { z } from "zod";
 import { MAX_TASK_TAGS } from "@/schema/tag-schema";
 
 /* CONSTANTS */
-import { MAX_TITLE_LENGTH, MAX_DESCRIPTION_LENGTH } from "@/constants";
+import { MAX_TITLE_LENGTH, MAX_TASK_HABIT_TITLE_LENGTH, MAX_TASK_HABIT_DESCRIPTION_LENGTH } from "@/constants";
 
 export const MAX_SUBTASKS = 10;
 
 export const task_schema = z.object({
     id: z.string().optional(),
-    title: z.string().min(1, "Title is required").max(MAX_TITLE_LENGTH, `Must be ${MAX_TITLE_LENGTH} characters or less`),
-    description: z.string().max(MAX_DESCRIPTION_LENGTH, `Must be ${MAX_DESCRIPTION_LENGTH} characters or less`).optional(),
+    title: z.string().min(1, "Title is required").max(MAX_TASK_HABIT_TITLE_LENGTH, `Must be ${MAX_TASK_HABIT_TITLE_LENGTH} characters or less`),
+    description: z.string().max(MAX_TASK_HABIT_DESCRIPTION_LENGTH, `Must be ${MAX_TASK_HABIT_DESCRIPTION_LENGTH} characters or less`).optional(),
     column_id: z.string(),
     sub_tasks: z.array(z.object({
         id: z.string().optional(),
@@ -32,8 +32,8 @@ export const view_task_schema = z.object({
 });
 
 export const create_task_schema = z.object({
-	title: z.string().min(1, "Title is required").max(MAX_TITLE_LENGTH, `Must be ${MAX_TITLE_LENGTH} characters or less`),
-	description: z.string().max(MAX_DESCRIPTION_LENGTH, `Must be ${MAX_DESCRIPTION_LENGTH} characters or less`).optional(),
+	title: z.string().min(1, "Title is required").max(MAX_TASK_HABIT_TITLE_LENGTH, `Must be ${MAX_TASK_HABIT_TITLE_LENGTH} characters or less`),
+	description: z.string().max(MAX_TASK_HABIT_DESCRIPTION_LENGTH, `Must be ${MAX_TASK_HABIT_DESCRIPTION_LENGTH} characters or less`).optional(),
 	column_id: z.string(),
 	board_id: z.string(),
 	sub_tasks: z.array(z.object({
@@ -45,8 +45,8 @@ export const create_task_schema = z.object({
 export const edit_task_schema = z.object({
 	id: z.string(),
 	board_id: z.string(),
-	title: z.string().min(1, "Title is required").max(MAX_TITLE_LENGTH, `Must be ${MAX_TITLE_LENGTH} characters or less`),
-	description: z.string().max(MAX_DESCRIPTION_LENGTH, `Must be ${MAX_DESCRIPTION_LENGTH} characters or less`).optional(),
+	title: z.string().min(1, "Title is required").max(MAX_TASK_HABIT_TITLE_LENGTH, `Must be ${MAX_TASK_HABIT_TITLE_LENGTH} characters or less`),
+	description: z.string().max(MAX_TASK_HABIT_DESCRIPTION_LENGTH, `Must be ${MAX_TASK_HABIT_DESCRIPTION_LENGTH} characters or less`).optional(),
 	sub_tasks: z.array(z.object({
 		id: z.string().optional(),
 		title: z.string().min(1, "Can't be empty").max(MAX_TITLE_LENGTH, `Must be ${MAX_TITLE_LENGTH} characters or less`),

@@ -15,7 +15,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { useSortable } from "@dnd-kit/react/sortable";
 
 /* ICONS */
-import { MdEdit, MdDragIndicator, MdCheckCircle, MdRadioButtonUnchecked, MdLocalFireDepartment, MdEmojiEvents, MdInsights, MdFlag, MdEventBusy, MdHelpOutline } from "react-icons/md";
+import { MdEdit, MdDelete, MdDragIndicator, MdCheckCircle, MdRadioButtonUnchecked, MdLocalFireDepartment, MdEmojiEvents, MdInsights, MdFlag, MdEventBusy, MdHelpOutline } from "react-icons/md";
 
 /* STORE */
 import { useBoardStore } from "@/store/board.store";
@@ -99,6 +99,11 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, done_
 	const handleEditClick = () => {
 		setSelectedHabit(habit);
 		setModal("edit_habit", true);
+	};
+
+	const handleDeleteClick = () => {
+		setSelectedHabit(habit);
+		setModal("delete_habit", true);
 	};
 
 	/**
@@ -199,6 +204,16 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, done_
 							aria-label={`Edit habit ${habit.name}`}
 						>
 							<MdEdit className="size-[16]" />
+						</button>
+					)}
+					{!is_locked && (
+						<button
+							type="button"
+							onClick={handleDeleteClick}
+							className="text-medium-grey hover:text-destructive cursor-pointer"
+							aria-label={`Delete habit ${habit.name}`}
+						>
+							<MdDelete className="size-[16]" />
 						</button>
 					)}
 				</div>
