@@ -23,7 +23,7 @@ export type Column = Pick<PrismaColumn, "id" | "name" | "theme" | "taskOrder"> &
 	tasks?: Task[];
 };
 
-export type Habit = Pick<PrismaHabit, "id" | "name" | "description" | "theme" | "goal"> & { deadline: string | null };
+export type Habit = Pick<PrismaHabit, "id" | "name" | "description" | "theme" | "goal" | "maxConsecutiveSkips"> & { deadline: string | null };
 
 export type HabitLogStatus = "DONE" | "SKIPPED";
 

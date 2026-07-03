@@ -20,7 +20,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 
 /* SCHEMA */
-import { add_habit_schema, AddHabitSchema } from "@/schema/board-schema";
+import { add_habit_schema, AddHabitSchema, MAX_HABIT_REST_DAYS } from "@/schema/board-schema";
 
 /* STORE */
 import { useBoardStore } from "@/store/board.store";
@@ -50,7 +50,8 @@ const AddHabitModal = () => {
 			description: "",
 			deadline: "",
 			theme: DEFAULT_COLUMN_THEME,
-			goal: 20
+			goal: 20,
+			max_consecutive_skips: 0
 		}
 	});
 
@@ -64,7 +65,7 @@ const AddHabitModal = () => {
 
 	useEffect(() => {
 		if (modals.add_habit) {
-			form.reset({ board_id, name: "", description: "", deadline: "", theme: DEFAULT_COLUMN_THEME, goal: 20 });
+			form.reset({ board_id, name: "", description: "", deadline: "", theme: DEFAULT_COLUMN_THEME, goal: 20, max_consecutive_skips: 0 });
 		}
 	}, [modals.add_habit, board_id, form]);
 
@@ -160,6 +161,24 @@ const AddHabitModal = () => {
 										min={0}
 										placeholder="20"
 										error={errors.goal?.message}
+									/>
+								</FormItem>
+							)}
+						/>
+
+						<FormField
+							control={form.control}
+							name="max_consecutive_skips"
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Max rest days in a row (0 = unlimited, max {MAX_HABIT_REST_DAYS})</FormLabel>
+									<Input
+										{...field}
+										type="number"
+										min={0}
+										max={MAX_HABIT_REST_DAYS}
+										placeholder="0"
+										error={errors.max_consecutive_skips?.message}
 									/>
 								</FormItem>
 							)}

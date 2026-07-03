@@ -157,6 +157,8 @@ model Habit {
   deadline    DateTime?  @db.Date
   theme       String     @default("#635FC7")
   goal        Int        @default(0)
+  /* Max consecutive SKIPPED days that still bridge a streak; 0 = unlimited (skips never break it). */
+  maxConsecutiveSkips Int @default(0)
   boardId   String     @db.Uuid
   board     Board      @relation(fields: [boardId], references: [id], onDelete: Cascade)
   logs      HabitLog[]

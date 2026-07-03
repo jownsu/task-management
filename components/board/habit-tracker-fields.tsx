@@ -145,7 +145,7 @@ const HabitTrackerFields = ({ disabled }: Props) => {
 			</DragDropProvider>
 
 			{habits.length < MAX_HABITS && (
-				<Button type="button" variant="secondary" className="mt-[12]" onClick={() => append({ name: "", theme: DEFAULT_COLUMN_THEME, goal: 20 })} disabled={disabled}>
+				<Button type="button" variant="secondary" className="mt-[12]" onClick={() => append({ name: "", theme: DEFAULT_COLUMN_THEME, goal: 20, max_consecutive_skips: 0 })} disabled={disabled}>
 					<FaPlus /> Add New Habit
 				</Button>
 			)}

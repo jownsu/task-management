@@ -8,6 +8,8 @@ import { MAX_TITLE_LENGTH, MAX_DESCRIPTION_LENGTH, MAX_TASK_HABIT_TITLE_LENGTH, 
 
 export const MAX_COLUMNS = 10;
 export const MAX_HABITS = 10;
+/* Upper bound for a habit's max-consecutive-skips setting; beyond ~a week a "streak" stops being meaningful. */
+export const MAX_HABIT_REST_DAYS = 6;
 
 export const BOARD_TYPES = ["TASK_MANAGEMENT", "HABIT_TRACKER"] as const;
 export const board_type_schema = z.enum(BOARD_TYPES);
@@ -20,7 +22,8 @@ export const habit_schema = z.object({
 	description: z.string().max(MAX_TASK_HABIT_DESCRIPTION_LENGTH, `Must be ${MAX_TASK_HABIT_DESCRIPTION_LENGTH} characters or less`).optional(),
 	deadline: deadline_field,
 	theme: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Invalid hex color").default("#635FC7"),
-	goal: z.coerce.number().int().min(0, "Goal must be 0 or more").default(0)
+	goal: z.coerce.number().int().min(0, "Goal must be 0 or more").default(0),
+	max_consecutive_skips: z.coerce.number().int().min(0, "Must be 0 or more").max(MAX_HABIT_REST_DAYS, `Must be ${MAX_HABIT_REST_DAYS} or less`).default(0)
 });
 
 export const add_board_schema = z.object({
@@ -81,7 +84,8 @@ export const add_habit_schema = z.object({
 	description: z.string().max(MAX_TASK_HABIT_DESCRIPTION_LENGTH, `Must be ${MAX_TASK_HABIT_DESCRIPTION_LENGTH} characters or less`).optional(),
 	deadline: deadline_field,
 	theme: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Invalid hex color").default("#635FC7"),
-	goal: z.coerce.number().int().min(0, "Goal must be 0 or more").default(20)
+	goal: z.coerce.number().int().min(0, "Goal must be 0 or more").default(20),
+	max_consecutive_skips: z.coerce.number().int().min(0, "Must be 0 or more").max(MAX_HABIT_REST_DAYS, `Must be ${MAX_HABIT_REST_DAYS} or less`).default(0)
 });
 
 export const edit_habit_schema = z.object({
@@ -91,7 +95,8 @@ export const edit_habit_schema = z.object({
 	description: z.string().max(MAX_TASK_HABIT_DESCRIPTION_LENGTH, `Must be ${MAX_TASK_HABIT_DESCRIPTION_LENGTH} characters or less`).optional(),
 	deadline: deadline_field,
 	theme: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Invalid hex color").default("#635FC7"),
-	goal: z.coerce.number().int().min(0, "Goal must be 0 or more").default(20)
+	goal: z.coerce.number().int().min(0, "Goal must be 0 or more").default(20),
+	max_consecutive_skips: z.coerce.number().int().min(0, "Must be 0 or more").max(MAX_HABIT_REST_DAYS, `Must be ${MAX_HABIT_REST_DAYS} or less`).default(0)
 });
 
 export const delete_habit_schema = z.object({
