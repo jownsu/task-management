@@ -36,6 +36,9 @@ import { MAX_DESCRIPTION_LENGTH } from "@/constants";
    it triggers (the confetti-fly burst, 700ms — see globals.css). */
 const CELEBRATION_DURATION_MS = 700;
 
+/* Monday-first weekday column headers for the calendar grid. */
+const WEEKDAY_LABELS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+
 interface Props {
 	habit: Habit;
 	index: number;
@@ -55,7 +58,7 @@ interface Props {
 }
 
 /**
- * DOCU: Sortable habit card: drag handle + name + achieved/goal + edit button, an optional description, a big "today" toggle, a streak / best-streak / 30-day-rate stat row, then a wrapping calendar of numbered day chips. While is_disabled (a toggle is in flight) the chips and today-toggle are blocked to prevent click-spamming; is_reordering disables dragging while a reorder persists. <br>
+ * DOCU: Sortable habit card: drag handle + name + achieved/goal + edit button, an optional description, a big "today" toggle, a streak / best-streak / 30-day-rate stat row, then a weekday-aligned (Monday-first) calendar of numbered day chips. While is_disabled (a toggle is in flight) the chips and today-toggle are blocked to prevent click-spamming; is_reordering disables dragging while a reorder persists. <br>
  * Triggered: For each habit in HabitGrid. <br>
  * Last Updated: June 27, 2026
  * @author Jhones
@@ -92,6 +95,9 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, done_
 	});
 
 	const days = Array.from({ length: days_count }, (_, idx) => idx + 1);
+	/* Blank cells before day 1 so each date lines up under its weekday column (Monday-first). getUTCDay is 0=Sun..6=Sat. */
+	const first_weekday = new Date(Date.UTC(year, month_num - 1, 1)).getUTCDay();
+	const lead_blanks = (first_weekday + 6) % 7;
 	const goal_met = achieved >= habit.goal;
 	const is_ended = !!habit.deadline && !!today_iso && habit.deadline < today_iso;
 	const today_skipped = !!today_iso && skipped_set.has(`${habit.id}-${today_iso}`);
@@ -249,27 +255,37 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, done_
 				</div>
 			</div>
 
-			<div className={cn("flex flex-wrap gap-[6] transition-opacity", (is_disabled || is_locked) && "pointer-events-none", is_disabled && "opacity-50", isDragging && "opacity-0")} aria-busy={is_disabled}>
-				{days.map((day) => {
-					const date = buildDateString(year, month_num, day);
-					const key = `${habit.id}-${date}`;
-					const status: HabitLogStatus | "NONE" = done_set.has(key) ? "DONE" : skipped_set.has(key) ? "SKIPPED" : "NONE";
-					const is_future = !!today_iso && date > today_iso;
-					return (
-						<HabitDayChip
-							key={date}
-							day={day}
-							status={status}
-							is_today={date === today_iso}
-							is_future={is_future}
-							theme={habit.theme}
-							is_disabled={is_disabled || is_locked}
-							note={note_by_key.get(key)}
-							onChange={(next) => onToggle(habit.id, date, next)}
-							onLongPress={() => openSkip(date)}
-						/>
-					);
-				})}
+			<div className={cn("flex flex-col gap-[6] transition-opacity", (is_disabled || is_locked) && "pointer-events-none", is_disabled && "opacity-50", isDragging && "opacity-0")} aria-busy={is_disabled}>
+				<div className="grid grid-cols-7 gap-[6]">
+					{WEEKDAY_LABELS.map((label) => (
+						<span key={label} className="text-center text-body-sm font-bold text-medium-grey">{label}</span>
+					))}
+				</div>
+				<div className="grid grid-cols-7 justify-items-center gap-[6]">
+					{Array.from({ length: lead_blanks }).map((_, idx) => (
+						<span key={`blank-${idx}`} aria-hidden />
+					))}
+					{days.map((day) => {
+						const date = buildDateString(year, month_num, day);
+						const key = `${habit.id}-${date}`;
+						const status: HabitLogStatus | "NONE" = done_set.has(key) ? "DONE" : skipped_set.has(key) ? "SKIPPED" : "NONE";
+						const is_future = !!today_iso && date > today_iso;
+						return (
+							<HabitDayChip
+								key={date}
+								day={day}
+								status={status}
+								is_today={date === today_iso}
+								is_future={is_future}
+								theme={habit.theme}
+								is_disabled={is_disabled || is_locked}
+								note={note_by_key.get(key)}
+								onChange={(next) => onToggle(habit.id, date, next)}
+								onLongPress={() => openSkip(date)}
+							/>
+						);
+					})}
+				</div>
 			</div>
 
 			{!is_locked && (
