@@ -14,7 +14,7 @@ import FlowBoardSVG from "@/public/icon-kanban.svg";
 const NavMobile = () => {
 	return (
 		<div className="flex items-center gap-[16] md:hidden">
-			<FlowBoardSVG />
+			<FlowBoardSVG className="text-primary" />
 			<BoardsDropdown />
 		</div>
 	);

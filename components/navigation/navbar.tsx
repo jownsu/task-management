@@ -38,10 +38,10 @@ const Navbar = () => {
 	const NavActions = board_list_entry ? BOARD_NAV_ACTIONS[board_list_entry.type] : null;
 
 	return (
-		<nav className="bg-foreground fixed z-[99] flex h-[64] w-full justify-between px-[24] md:h-[81] lg:h-[96]">
+		<nav className="bg-foreground border-b-2 border-lines fixed z-[99] flex h-[64] w-full justify-between px-[24] md:h-[81] lg:h-[96]">
 			<div className="hidden gap-[24] md:flex items-center">
 				<div
-					className={cn("border-background flex border-r-2 pr-[24] delay-0 duration-500", {
+					className={cn("border-lines flex border-r-2 pr-[24] delay-0 duration-500", {
 						["pr-[109] delay-200 duration-300 lg:pr-[149]"]: is_sidebar_open,
 					})}
 				>

@@ -106,11 +106,11 @@ const BoardsList = () => {
 
 	return (
 		<div>
-			<h2 className="text-medium-grey uppercase t-[12] tracking-[2.4] px-[24] py-[16] font-bold">
+			<h2 className="text-medium-grey uppercase t-[12] tracking-[2.4] px-[24] pt-[16] pb-[8] font-bold">
 				All Boards ({boards?.length})
 			</h2>
 			<DragDropProvider onDragStart={handleDragStart} onDragOver={handleDragOver} onDragEnd={handleDragEnd}>
-				<div className="flex flex-col pr-[24]">
+				<div className="flex flex-col gap-[2] px-[12]">
 					{boards?.map((board, index) => (
 						<SortableBoardLink
 							key={board.id}
@@ -131,8 +131,8 @@ const BoardsList = () => {
 						const Icon = BOARD_ICONS[board.type];
 
 						return (
-							<div className="flex items-center h-[48] pl-[16] rounded-r-full bg-foreground drop-shadow-md text-medium-grey !text-h-md">
-								<span className="text-primary -translate-x-0.5">
+							<div className="flex items-center h-[44] px-[12] gap-[2] rounded-md bg-card border-2 border-lines shadow-[4px_4px_0_0_var(--shadow-solid)] text-card-foreground !text-h-md">
+								<span className="text-primary">
 									<MdDragIndicator size={16} />
 								</span>
 								<span className="flex items-center gap-[12]">

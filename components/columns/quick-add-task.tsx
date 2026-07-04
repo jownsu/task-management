@@ -89,7 +89,7 @@ const QuickAddTask = ({ column_id }: Props) => {
 	};
 
 	return (
-		<div className="bg-foreground rounded-lg drop-shadow-md px-[16] py-[12] flex items-center gap-[8]">
+		<div className="bg-card border-2 border-dashed border-lines rounded-xl px-[16] py-[12] flex items-center gap-[8] transition-colors focus-within:border-primary focus-within:border-solid">
 			<input
 				ref={input_ref}
 				type="text"
@@ -99,7 +99,7 @@ const QuickAddTask = ({ column_id }: Props) => {
 				maxLength={MAX_TASK_HABIT_TITLE_LENGTH}
 				placeholder="+ Add New Task"
 				disabled={isPending}
-				className="flex-1 bg-transparent text-h-md text-black dark:text-white placeholder:text-black/25 dark:placeholder:text-white/25 outline-none disabled:opacity-50"
+				className="flex-1 bg-transparent text-h-md text-card-foreground placeholder:text-black/40 dark:placeholder:text-white/30 outline-none disabled:opacity-50"
 			/>
 			<button
 				type="button"

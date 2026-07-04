@@ -114,10 +114,10 @@ const TaskItem = ({ task, column_id, index, disabled, is_completed_section }: Pr
 
 	return (
 		<div key={task.id} ref={setElement} className={cn(
-			"relative bg-foreground rounded-lg flex items-center drop-shadow-md px-[16] py-[24] group transition-opacity",
+			"relative bg-card border-2 border-lines rounded-xl flex items-center px-[16] py-[16] group neo-card-fx neo-hover",
 			isDragging && "border-dashed border-2 border-primary !bg-transparent",
 			disabled && "opacity-50 pointer-events-none",
-			task.isCompleted && "border border-success/30 bg-success/5",
+			task.isCompleted && "border-success bg-success/10",
 			is_celebrating && "animate-celebrate"
 		)}>
 			{is_celebrating && <CardConfetti />}
@@ -145,7 +145,7 @@ const TaskItem = ({ task, column_id, index, disabled, is_completed_section }: Pr
 				}}
 			>
 				<p className={cn(
-					"!text-h-md break-words group-hover:text-primary dark:group-hover:text-primary text-black dark:text-white",
+					"!text-h-md break-words text-card-foreground group-hover:text-primary transition-colors",
 					task.isCompleted && "line-through opacity-50"
 				)}>{task.title}</p>
 				{task?.subtasks?.length > 0 && (
@@ -172,7 +172,7 @@ const TaskItem = ({ task, column_id, index, disabled, is_completed_section }: Pr
 			</button>
 
 			{!is_filters_active && !is_completed_section && (
-				<button ref={handleRef} type="button" className={cn("cursor-grab touch-none text-primary/70 transition-opacity", isDragging ? "opacity-0" : "opacity-100 group-hover:opacity-100")}>
+				<button ref={handleRef} type="button" className={cn("cursor-grab touch-none text-medium-grey/40 hover:text-medium-grey transition-colors", isDragging ? "opacity-0" : "opacity-100")}>
 					<MdDragIndicator size={20} />
 				</button>
 			)}

@@ -71,7 +71,7 @@ const ForgotPasswordForm = () => {
 	};
 
 	return (
-		<Card className="mx-auto flex w-full max-w-[560] flex-col items-center gap-[21] border-none">
+		<Card className="mx-auto flex w-full max-w-[560] flex-col items-center gap-[21]">
 			<CardTitle className="t-[21]">
 				<FlowBoardIcon />
 			</CardTitle>

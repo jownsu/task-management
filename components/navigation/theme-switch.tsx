@@ -32,7 +32,7 @@ const ThemeSwitch = ({ className }: Props) => {
 	return (
 		<div
 			className={cn(
-				"flex items-center bg-background h-[48] rounded-md justify-center gap-[24]",
+				"flex items-center bg-background border-2 border-lines h-[48] rounded-md justify-center gap-[24]",
 				className
 			)}
 		>

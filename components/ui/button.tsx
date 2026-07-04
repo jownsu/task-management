@@ -5,26 +5,26 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-3xl !text-b-lg transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer font-bold",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-header font-bold !text-b-lg disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:border-destructive cursor-pointer",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-white shadow-xs hover:bg-primary/90 dark:hover:bg-primary-foreground",
+          "bg-primary text-primary-foreground border-2 border-lines neo-btn-fx",
         destructive:
-          "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
+          "bg-destructive text-white border-2 border-lines neo-btn-fx focus-visible:ring-destructive/40",
         outline:
-          "border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground",
+          "bg-card text-card-foreground border-2 border-lines neo-btn-fx",
         secondary:
-          "bg-primary/10 text-primary shadow-xs hover:bg-primary/20 dark:bg-white",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+          "bg-secondary text-secondary-foreground border-2 border-lines neo-btn-fx",
+        ghost: "text-card-foreground rounded-md transition-colors hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-[40] px-[24] py-2 has-[>svg]:px-3",
-        lg: "h-[48] px-[24] has-[>svg]:px-4",
-        sm: "h-[32] px-[24] has-[>svg]:px-4",
-        icon: "size-9",
+        default: "h-[40] px-[20] has-[>svg]:px-[16]",
+        lg: "h-[48] px-[24] has-[>svg]:px-[20]",
+        sm: "h-[32] px-[16] has-[>svg]:px-[12]",
+        icon: "size-[40]",
       },
     },
     defaultVariants: {

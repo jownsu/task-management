@@ -59,7 +59,7 @@ A full-stack Kanban-style task management application built with **Next.js 16**,
 | **Drag & Drop** | [@dnd-kit](https://dndkit.com/) |
 | **Email** | [Resend](https://resend.com/) |
 | **Icons** | [React Icons](https://react-icons.github.io/react-icons/), [Lucide React](https://lucide.dev/) |
-| **Font** | [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) |
+| **Font** | [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) (headings) + [Inter](https://fonts.google.com/specimen/Inter) (body) |
 
 ---
 
