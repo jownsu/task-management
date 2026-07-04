@@ -167,7 +167,7 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, done_
 		<div
 			ref={setElement}
 			className={cn(
-				"flex flex-col gap-[12] border border-lines rounded-md p-[12] bg-foreground",
+				"flex flex-col gap-[12] border-2 border-lines rounded-xl p-[12] bg-card neo-card-fx",
 				isDragging && "border-dashed border-2 border-primary !bg-transparent",
 				is_reordering && "opacity-50 pointer-events-none"
 			)}
