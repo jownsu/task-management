@@ -87,7 +87,7 @@ const MonthPicker = ({ year_month, onChange }: Props) => {
 						>
 							<FaChevronLeft />
 						</Button>
-						<span className="text-body-md font-bold">{picker_year}</span>
+						<span className="text-b-lg font-bold">{picker_year}</span>
 						<Button
 							type="button"
 							variant="ghost"
@@ -109,7 +109,7 @@ const MonthPicker = ({ year_month, onChange }: Props) => {
 									type="button"
 									onClick={() => handleSelectMonth(month_num)}
 									className={cn(
-										"py-[8] rounded-md text-body-sm cursor-pointer transition-colors",
+										"py-[8] rounded-md text-b-md cursor-pointer transition-colors",
 										is_selected
 											? "bg-primary text-primary-foreground"
 											: "hover:bg-primary/10"

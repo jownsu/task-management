@@ -19,7 +19,7 @@ const CreateHabitItem = () => {
 		<button
 			type="button"
 			onClick={() => setModal("add_habit", true)}
-			className="flex h-full flex-col items-center justify-center gap-[8] rounded-lg border-2 border-dashed border-lines bg-[#E9EFFAFF] py-[48] text-h-lg text-medium-grey cursor-pointer transition-colors hover:border-primary hover:text-primary dark:bg-foreground/25"
+			className="flex h-full flex-col items-center justify-center gap-[8] rounded-xl border-2 border-dashed border-lines bg-transparent py-[48] text-h-lg text-medium-grey cursor-pointer transition-colors hover:border-primary/40 hover:text-primary hover:bg-accent/40"
 		>
 			<FaPlus className="size-[16]" /> Add New Habit
 		</button>

@@ -47,7 +47,7 @@ const ProfileDropdown = () => {
 					</Avatar>
 				</button>
 			</DropdownMenuTrigger>
-			<DropdownMenuContent align="end" sideOffset={12} className="min-w-[160]">
+			<DropdownMenuContent align="end" sideOffset={12} className="min-w-[160] border-2 border-lines bg-foreground p-[4] shadow-lg">
 				<DropdownMenuLabel className="flex flex-col gap-[2] font-normal">
 					<span className="font-medium">{user.name}</span>
 					{user.email && <span className="text-medium-grey !text-b-sm">{user.email}</span>}

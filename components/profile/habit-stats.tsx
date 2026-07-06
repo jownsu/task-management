@@ -40,7 +40,7 @@ const HabitStats = () => {
 			{/* Stat cards */}
 			<div className="grid grid-cols-2 gap-[12] md:grid-cols-4 mb-[12]">
 				{stats.map(({ label, value, icon: Icon, color }) => (
-					<div key={label} className="rounded-lg border border-lines bg-foreground p-[16] text-center">
+					<div key={label} className="rounded-xl border-2 border-lines bg-foreground p-[16] text-center shadow-[3px_3px_0_0_var(--shadow-solid)]">
 						<Icon size={18} className={`${color} mx-auto mb-[4]`} />
 						<div className={`!text-h-xl font-bold ${color}`}>{value}</div>
 						<div className="!text-b-sm text-medium-grey">{label}</div>
@@ -49,7 +49,7 @@ const HabitStats = () => {
 			</div>
 
 			{/* 7-day activity bars */}
-			<div className="rounded-lg border border-lines bg-foreground p-[16]">
+			<div className="rounded-xl border-2 border-lines bg-foreground p-[16] shadow-[5px_5px_0_0_var(--shadow-solid)]">
 				<p className="!text-b-sm mb-[12] text-medium-grey">Last 7 Days</p>
 				<div className="flex gap-[8]" style={{ height: "72px" }}>
 					{weekly_activity.map(({ date, count }) => {

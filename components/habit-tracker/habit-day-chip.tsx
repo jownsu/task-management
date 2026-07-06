@@ -131,7 +131,7 @@ const HabitDayChip = ({ day, status, is_today, is_future, theme, is_disabled, no
 			onContextMenu={(event) => event.preventDefault()}
 			disabled={is_disabled || is_future}
 			className={cn(
-				"relative size-[34] flex items-center justify-center rounded-md border border-lines text-body-sm cursor-pointer transition-colors select-none disabled:cursor-not-allowed",
+				"relative size-[34] flex items-center justify-center rounded-md border-2 border-lines text-b-md cursor-pointer transition-colors select-none disabled:cursor-not-allowed",
 				is_today && status === "NONE" && "border-primary text-primary font-bold",
 				is_skipped && "border-dashed border-medium-grey text-medium-grey line-through",
 				status === "NONE" && !is_future && "hover:bg-primary/10",

@@ -71,7 +71,7 @@ const ColorPicker = ({ value, onChange, disabled, className }: ColorPickerProps)
 			<PopoverPrimitive.Trigger asChild disabled={disabled}>
 				<button
 					type="button"
-					className={cn("size-[26] shrink-0 rounded-full border border-lines-light dark:border-lines-dark cursor-pointer transition-shadow hover:ring-2 hover:ring-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary", className)}
+					className={cn("size-[26] shrink-0 rounded-full border-2 border-lines cursor-pointer transition-shadow hover:ring-2 hover:ring-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary", className)}
 					style={{ backgroundColor: value }}
 					aria-label="Pick a color"
 				/>
@@ -80,7 +80,7 @@ const ColorPicker = ({ value, onChange, disabled, className }: ColorPickerProps)
 			<PopoverPrimitive.Content
 				align="start"
 				sideOffset={4}
-				className="bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 w-[232] origin-(--radix-popover-content-transform-origin) rounded-md border p-[12] shadow-md outline-hidden"
+				className="bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 w-[232] origin-(--radix-popover-content-transform-origin) rounded-xl border-2 border-lines p-[12] shadow-md outline-hidden"
 			>
 				<div className="flex flex-col gap-[12]">
 					{/* Preset Colors + Picker Toggle */}
@@ -102,7 +102,7 @@ const ColorPicker = ({ value, onChange, disabled, className }: ColorPickerProps)
 						<button
 							type="button"
 							className={cn(
-								"size-[28] rounded-full cursor-pointer transition-all hover:scale-110 focus-visible:outline-none flex items-center justify-center border border-lines-light dark:border-lines-dark",
+								"size-[28] rounded-full cursor-pointer transition-all hover:scale-110 focus-visible:outline-none flex items-center justify-center border-2 border-lines",
 								show_picker && !is_preset && "ring-2 ring-offset-2 ring-primary dark:ring-offset-dark-grey"
 							)}
 							style={!is_preset ? { backgroundColor: picker_color } : undefined}
@@ -118,12 +118,12 @@ const ColorPicker = ({ value, onChange, disabled, className }: ColorPickerProps)
 						<div className="flex flex-col gap-[8]">
 							<HexColorPicker color={picker_color} onChange={setPickerColor} />
 							<div className="flex items-center gap-[8]">
-								<span className="text-body-md text-medium-grey">#</span>
+								<span className="text-b-lg text-medium-grey">#</span>
 								<HexColorInput
 									color={picker_color}
 									onChange={setPickerColor}
 									prefixed={false}
-									className="w-full rounded-md border border-lines-light dark:border-lines-dark bg-transparent px-[8] py-[4] text-body-md focus:outline-none focus:ring-1 focus:ring-primary"
+									className="w-full rounded-md border-2 border-lines bg-transparent px-[8] py-[4] text-b-lg focus:outline-none focus:ring-1 focus:ring-primary"
 									aria-label="Hex color value"
 								/>
 							</div>

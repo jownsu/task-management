@@ -133,7 +133,7 @@ const HabitTrackerFields = ({ disabled }: Props) => {
 						if (field_index === -1) return null;
 						const value = form.getValues(`habits.${field_index}.name`);
 						return (
-							<div className="flex items-center rounded-md bg-foreground drop-shadow-md">
+							<div className="flex items-center rounded-md bg-foreground border-2 border-lines shadow-[3px_3px_0_0_var(--shadow-solid)]">
 								<span className="text-primary -translate-x-0.5">
 									<MdDragIndicator size={16} />
 								</span>

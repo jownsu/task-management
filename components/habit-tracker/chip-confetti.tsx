@@ -18,12 +18,12 @@ interface ConfettiParticle {
 /* Eight particles bursting radially from the chip's center. Travel distances are
    small to suit the 34px chip. Colors use the board's accent palette. */
 const PARTICLES: ConfettiParticle[] = [
-	{ x: 0, y: -24, rotate: 160, color: "#635fc7", is_round: false },
+	{ x: 0, y: -24, rotate: 160, color: "#6c5ce7", is_round: false },
 	{ x: 18, y: -18, rotate: -140, color: "#21bf73", is_round: true },
 	{ x: 24, y: 0, rotate: 180, color: "#f5b700", is_round: false },
 	{ x: 18, y: 18, rotate: -160, color: "#49c4e5", is_round: true },
 	{ x: 0, y: 24, rotate: 140, color: "#ea5555", is_round: false },
-	{ x: -18, y: 18, rotate: -180, color: "#635fc7", is_round: true },
+	{ x: -18, y: 18, rotate: -180, color: "#6c5ce7", is_round: true },
 	{ x: -24, y: 0, rotate: 120, color: "#21bf73", is_round: false },
 	{ x: -18, y: -18, rotate: -120, color: "#f5b700", is_round: true }
 ];

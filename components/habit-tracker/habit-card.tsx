@@ -184,10 +184,10 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, done_
 							<MdDragIndicator className="size-[16]" />
 						</button>
 					)}
-					<span className="truncate text-body-md font-bold">{habit.name}</span>
+					<span className="truncate text-b-lg font-bold">{habit.name}</span>
 				</div>
 				<div className="flex items-center gap-[8] shrink-0">
-					<span className={cn("text-body-md", goal_met ? "text-success" : "text-medium-grey")}>
+					<span className={cn("text-b-lg", goal_met ? "text-success" : "text-medium-grey")}>
 						<span className="font-bold">{achieved}</span> / {habit.goal}
 					</span>
 					{!is_locked && (
@@ -225,40 +225,40 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, done_
 				</div>
 			</div>
 
-			{habit.description && <p className={cn("text-body-sm text-medium-grey break-words line-clamp-2", isDragging && "opacity-0")}>{habit.description}</p>}
+			{habit.description && <p className={cn("text-b-md text-medium-grey break-words line-clamp-2", isDragging && "opacity-0")}>{habit.description}</p>}
 
 			{habit.deadline && (
-				<p className={cn("flex items-center gap-[6] text-body-sm", is_ended ? "text-primary" : "text-medium-grey", isDragging && "opacity-0")}>
+				<p className={cn("flex items-center gap-[6] text-b-md", is_ended ? "text-primary" : "text-medium-grey", isDragging && "opacity-0")}>
 					<MdFlag className="size-[14] shrink-0" />
 					{is_ended ? "Ended" : "Ends"} {formatDateLabel(habit.deadline)}
 				</p>
 			)}
 
-			<div className={cn("flex items-stretch rounded-md border border-lines divide-x divide-lines", isDragging && "opacity-0")}>
+			<div className={cn("flex items-stretch rounded-xl border-2 border-lines divide-x divide-lines", isDragging && "opacity-0")}>
 				<div className="flex-1 flex flex-col items-center gap-[2] py-[8]">
-					<span className="flex items-center gap-[4] text-medium-grey text-body-sm">
+					<span className="flex items-center gap-[4] text-medium-grey text-b-md">
 						<MdLocalFireDepartment className="size-[14]" /> Streak
 					</span>
-					<span className="text-body-md font-bold">{stats.current_streak}d</span>
+					<span className="text-b-lg font-bold">{stats.current_streak}d</span>
 				</div>
 				<div className="flex-1 flex flex-col items-center gap-[2] py-[8]">
-					<span className="flex items-center gap-[4] text-medium-grey text-body-sm">
+					<span className="flex items-center gap-[4] text-medium-grey text-b-md">
 						<MdEmojiEvents className="size-[14]" /> Best
 					</span>
-					<span className="text-body-md font-bold">{stats.best_streak}d</span>
+					<span className="text-b-lg font-bold">{stats.best_streak}d</span>
 				</div>
 				<div className="flex-1 flex flex-col items-center gap-[2] py-[8]">
-					<span className="flex items-center gap-[4] text-medium-grey text-body-sm">
+					<span className="flex items-center gap-[4] text-medium-grey text-b-md">
 						<MdInsights className="size-[14]" /> 30-day
 					</span>
-					<span className="text-body-md font-bold">{stats.rate_30}%</span>
+					<span className="text-b-lg font-bold">{stats.rate_30}%</span>
 				</div>
 			</div>
 
 			<div className={cn("flex flex-col gap-[6] transition-opacity", (is_disabled || is_locked) && "pointer-events-none", is_disabled && "opacity-50", isDragging && "opacity-0")} aria-busy={is_disabled}>
 				<div className="grid grid-cols-7 gap-[6]">
 					{WEEKDAY_LABELS.map((label) => (
-						<span key={label} className="text-center text-body-sm font-bold text-medium-grey">{label}</span>
+						<span key={label} className="text-center text-b-md font-bold text-medium-grey">{label}</span>
 					))}
 				</div>
 				<div className="grid grid-cols-7 justify-items-center gap-[6]">
@@ -295,7 +295,7 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, done_
 					onClick={handleTodayToggle}
 					disabled={is_disabled || !today_iso}
 					className={cn(
-						"relative flex-1 flex items-center justify-center gap-[8] whitespace-nowrap rounded-md border border-lines py-[10] text-body-sm font-bold cursor-pointer transition-colors disabled:cursor-not-allowed",
+						"relative flex-1 flex items-center justify-center gap-[8] whitespace-nowrap rounded-md border-2 border-lines neo-btn-fx py-[10] text-b-md font-bold cursor-pointer transition-colors disabled:cursor-not-allowed",
 						/* Don't dim while celebrating — the in-flight toggle sets disabled, which would otherwise wash out the pop + confetti. */
 						!is_celebrating && "disabled:opacity-50",
 						!stats.logged_today && "hover:border-primary hover:text-primary",
@@ -317,7 +317,7 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, done_
 						onClick={() => today_iso && onToggle(habit.id, today_iso, "NONE")}
 						disabled={is_disabled}
 						title={today_iso && note_by_key.get(`${habit.id}-${today_iso}`) ? `Skipped: ${note_by_key.get(`${habit.id}-${today_iso}`)}` : undefined}
-						className={cn("flex-1 flex items-center justify-center gap-[8] whitespace-nowrap rounded-md border border-dashed border-medium-grey py-[8] text-body-sm font-bold text-medium-grey cursor-pointer transition-colors hover:text-primary hover:border-primary disabled:cursor-not-allowed disabled:opacity-50", isDragging && "opacity-0")}
+						className={cn("flex-1 flex items-center justify-center gap-[8] whitespace-nowrap rounded-md border-2 border-dashed border-medium-grey py-[8] text-b-md font-bold text-medium-grey cursor-pointer transition-colors hover:text-primary hover:border-primary disabled:cursor-not-allowed disabled:opacity-50", isDragging && "opacity-0")}
 					>
 						<MdEventBusy className="size-[18]" /> Undo skip
 					</button>
@@ -326,7 +326,7 @@ const HabitCard = ({ habit, index, year, month_num, days_count, today_iso, done_
 						type="button"
 						onClick={() => today_iso && openSkip(today_iso)}
 						disabled={is_disabled || !today_iso}
-						className={cn("flex-1 flex items-center justify-center gap-[8] whitespace-nowrap rounded-md border border-lines py-[8] text-body-sm font-bold text-medium-grey cursor-pointer transition-colors hover:text-primary hover:border-primary disabled:cursor-not-allowed disabled:opacity-50", isDragging && "opacity-0")}
+						className={cn("flex-1 flex items-center justify-center gap-[8] whitespace-nowrap rounded-md border-2 border-lines neo-btn-fx py-[8] text-b-md font-bold text-medium-grey cursor-pointer transition-colors hover:text-primary hover:border-primary disabled:cursor-not-allowed disabled:opacity-50", isDragging && "opacity-0")}
 					>
 						<MdEventBusy className="size-[18]" /> Skip today
 					</button>
