@@ -66,7 +66,7 @@ const FilterBar = () => {
 	}, [search_query, setLocalSearch]);
 
 	return (
-		<div className="flex flex-wrap items-center gap-[12] mb-[20]">
+		<div className="flex flex-wrap items-center gap-[12] mb-[24]">
 			{/* Search Input */}
 			<div className="relative">
 				<MdSearch className="absolute left-[12] top-1/2 -translate-y-1/2 size-[18] text-medium-grey z-10" />
@@ -93,11 +93,11 @@ const FilterBar = () => {
 							)}
 						</Button>
 					</PopoverTrigger>
-					<PopoverContent align="start" className="w-[220] p-[12] bg-foreground border border-lines shadow-lg">
+					<PopoverContent align="start" className="w-[220] p-[12] bg-foreground border-2 border-lines shadow-lg">
 						<p className="text-h-sm text-medium-grey mb-[12]">Filter by Tag</p>
 						<div className="flex flex-col gap-[8] max-h-[200] overflow-y-auto">
 							{board.tags.map((tag) => (
-								<label key={tag.id} className="flex items-center gap-[10] cursor-pointer hover:bg-muted/50 rounded-md px-[8] py-[6]">
+								<label key={tag.id} className="flex items-center gap-[10] cursor-pointer hover:bg-accent transition-colors rounded-md px-[8] py-[6]">
 									<Checkbox
 										checked={selected_tag_ids.includes(tag.id)}
 										onCheckedChange={() => toggleTagFilter(tag.id)}

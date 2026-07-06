@@ -14,6 +14,9 @@ A full-stack Kanban-style task management application built with **Next.js 16**,
 ### Board Overview — Dark Mode
 ![Board - Dark Mode](screenshots/board-dark-desktop.png)
 
+### Habit Tracker
+![Habit Tracker Board](screenshots/board-habits-desktop.png)
+
 ### Task Detail Modal
 ![View Task Modal](screenshots/modal-view-task.png)
 
@@ -31,6 +34,7 @@ A full-stack Kanban-style task management application built with **Next.js 16**,
 - **Column Management** — Add and manage columns within each board
 - **Task Management** — Create, view, edit, and delete tasks with full detail modals
 - **Subtasks** — Break tasks into subtasks and track completion
+- **Habit Tracker** — Dedicated board type with a monthly calendar heatmap, streak / best-streak / 30-day stats, daily done/skip logging, and per-habit goals
 - **Drag & Drop** — Reorder boards, tasks, and subtasks using @dnd-kit
 - **Dark / Light Mode** — Toggle themes with next-themes (class-based)
 - **Responsive Design** — Fully responsive layout with mobile sidebar navigation
@@ -59,7 +63,7 @@ A full-stack Kanban-style task management application built with **Next.js 16**,
 | **Drag & Drop** | [@dnd-kit](https://dndkit.com/) |
 | **Email** | [Resend](https://resend.com/) |
 | **Icons** | [React Icons](https://react-icons.github.io/react-icons/), [Lucide React](https://lucide.dev/) |
-| **Font** | [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) |
+| **Font** | [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) (headings) + [Inter](https://fonts.google.com/specimen/Inter) (body) |
 
 ---
 

@@ -84,7 +84,7 @@ const ResetPasswordForm = () => {
 	/* Show error if no token in URL */
 	if (!token) {
 		return (
-			<Card className="mx-auto flex w-full max-w-[560] flex-col items-center gap-[21] border-none">
+			<Card className="mx-auto flex w-full max-w-[560] flex-col items-center gap-[21]">
 				<CardTitle className="t-[21]">
 					<FlowBoardIcon />
 				</CardTitle>
@@ -102,7 +102,7 @@ const ResetPasswordForm = () => {
 	}
 
 	return (
-		<Card className="mx-auto flex w-full max-w-[560] flex-col items-center gap-[21] border-none">
+		<Card className="mx-auto flex w-full max-w-[560] flex-col items-center gap-[21]">
 			<CardTitle className="t-[21]">
 				<FlowBoardIcon />
 			</CardTitle>

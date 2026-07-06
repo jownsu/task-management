@@ -2,55 +2,79 @@
 @plugin "tailwindcss-animate";
 @custom-variant dark (&:is(.dark *));
 
+/* ===== Light theme (neobrutalist — Lapi) ===== */
 :root {
-  --background: hsl(220, 69%, 97%);
-  --foreground: hsl(0, 0%, 100%);
-  --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(240 10% 3.9%);
-  --popover: hsl(0 0% 100%);
-  --popover-foreground: hsl(240 10% 3.9%);
-  --primary: hsl(242, 48%, 58%);
-  --primary-foreground: hsl(243, 100%, 82%);
-  --secondary: hsl(240 4.8% 95.9%);
-  --secondary-foreground: hsl(240 5.9% 10%);
-  --muted: hsl(240 4.8% 95.9%);
-  --muted-foreground: hsl(240 3.8% 46.1%);
-  --accent: hsl(240 4.8% 95.9%);
-  --accent-foreground: hsl(240 5.9% 10%);
-  --destructive: hsl(0, 78%, 63%);
-  --destructive-foreground: hsl(0, 100%, 80%);
-  --border: hsl(240 5.9% 90%);
-  --input: hsl(240 5.9% 90%);
-  --ring: hsl(242, 48%, 58%);
-  --radius: 0.75rem;
-  --lines: hsl(221, 69%, 94%);
-  --black: hsl(237, 100%, 4%);
-  --medium-grey: hsl(216, 15%, 57%);
-  --success: hsl(143, 64%, 40%);
+  --background: #faf6ee;            /* warm cream canvas */
+  --foreground: #ffffff;           /* chrome surface: sidebar, navbar, dialog, popover, cards */
+  --card: #ffffff;
+  --card-foreground: #121212;      /* primary text */
+  --popover: #ffffff;
+  --popover-foreground: #121212;
+  --primary: #54a0ff;              /* accent block color */
+  --primary-foreground: #ffffff;   /* text/icon ON primary */
+  --secondary: #ffffff;
+  --secondary-foreground: #121212;
+  --muted: #faf6ee;
+  --muted-foreground: #6b6b6b;
+  --accent: #f2ede1;               /* subtle hover surface (darker cream) */
+  --accent-foreground: #121212;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #121212;               /* thick solid borders */
+  --input: #121212;
+  --ring: #54a0ff;
+  --radius: 0.75rem;               /* 12px */
+  --lines: #121212;                /* borders + dividers (same color as shadow) */
+  --shadow-solid: #121212;         /* hard offset shadow color */
+  --black: #121212;                /* strongest text */
+  --content-2: #4a4a4a;            /* secondary text */
+  --medium-grey: #6b6b6b;          /* muted text */
+  --success: #00c497;              /* mint */
+  --warning: #ff7e47;              /* orange */
+  /* Neobrutalist accent palette */
+  --accent-yellow: #ffc93c;
+  --accent-orange: #ff7e47;
+  --accent-pink: #ff9eb5;
+  --accent-mint: #00c497;
+  --accent-purple: #6c5ce7;
+  --accent-blue: #54a0ff;
 }
 
+/* ===== Dark theme (neobrutalist — Lapi dark, default) ===== */
 .dark {
-  --background: hsl(235, 16%, 15%);
-  --foreground: hsl(235, 12%, 19%);
-  --card: hsl(235, 12%, 19%);
-  --card-foreground: hsl(0 0% 95%);
-  --popover: hsl(0 0% 9%);
-  --popover-foreground: hsl(0 0% 95%);
-  --primary: hsl(242, 48%, 58%);
-  --primary-foreground: hsl(243, 100%, 82%);
-  --secondary: hsl(240 3.7% 15.9%);
-  --secondary-foreground: hsl(0 0% 98%);
-  --muted: hsl(0 0% 15%);
-  --muted-foreground: hsl(240 5% 64.9%);
-  --accent: hsl(12 6.5% 15.1%);
-  --accent-foreground: hsl(0 0% 98%);
-  --destructive: hsl(0, 78%, 63%);
-  --destructive-foreground: hsl(0, 100%, 80%);
-  --border: hsl(240 3.7% 15.9%);
-  --input: hsl(240 3.7% 15.9%);
-  --ring: hsl(242, 48%, 58%);
-  --lines: hsl(236, 11%, 27%);
-  --success: hsl(143, 64%, 48%);
+  --background: #121212;           /* near-black canvas */
+  --foreground: #1e1e1e;           /* chrome surface: sidebar, navbar, dialog, popover, cards */
+  --card: #1e1e1e;
+  --card-foreground: #f5f5f5;      /* primary text */
+  --popover: #1e1e1e;
+  --popover-foreground: #f5f5f5;
+  --primary: #70b0ff;              /* accent block color */
+  --primary-foreground: #ffffff;   /* text/icon ON primary */
+  --secondary: #1e1e1e;
+  --secondary-foreground: #f5f5f5;
+  --muted: #1e1e1e;
+  --muted-foreground: #a0a0a0;
+  --accent: #2a2a2a;               /* subtle hover surface */
+  --accent-foreground: #f5f5f5;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #b3aea3;               /* muted warm-grey borders (softer than shadow) */
+  --input: #b3aea3;
+  --ring: #70b0ff;
+  --lines: #b3aea3;                /* muted borders + dividers */
+  --shadow-solid: #faf6ee;         /* cream hard offset shadows — kept bold for the neo pop */
+  --black: #f5f5f5;                /* strongest text */
+  --content-2: #c8c8c8;            /* secondary text */
+  --medium-grey: #a0a0a0;          /* muted text */
+  --success: #10e5b2;              /* bright mint */
+  --warning: #ff9565;              /* bright orange */
+  /* Neobrutalist accent palette (brighter for dark) */
+  --accent-yellow: #ffd460;
+  --accent-orange: #ff9565;
+  --accent-pink: #ffaec1;
+  --accent-mint: #10e5b2;
+  --accent-purple: #8575e7;
+  --accent-blue: #70b0ff;
 }
 
 @theme inline {
@@ -74,11 +98,31 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-medium-grey: var(--medium-grey);
+  --color-content-2: var(--content-2);
   --color-lines: var(--lines);
   --color-success: var(--success);
+  --color-warning: var(--warning);
   --color-black: var(--black);
-  
+  --color-shadow-solid: var(--shadow-solid);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-pink: var(--accent-pink);
+  --color-accent-mint: var(--accent-mint);
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-blue: var(--accent-blue);
+
+  /* Neobrutalist hard offset shadow scale — no blur, solid color */
+  --shadow-xs: 2px 2px 0 0 var(--shadow-solid);
+  --shadow-sm: 3px 3px 0 0 var(--shadow-solid);
+  --shadow-md: 5px 5px 0 0 var(--shadow-solid);
+  --shadow-lg: 6px 6px 0 0 var(--shadow-solid);
+
+  /* Global transition timing — smooth ease-out (bounce reserved for card lift) */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+
   --font-main: var(--font-jakarta);
+  --font-header: var(--font-space-grotesk);
 
   --text-h-xl: 1.5rem;
   --text-h-xl--line-height: 1.875rem;
@@ -185,6 +229,63 @@ body {
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Neobrutalist headings — Space Grotesk on the heading type scale */
+.text-h-xl,
+.text-h-lg,
+.text-h-md,
+.text-h-sm {
+  font-family: var(--font-header);
+  letter-spacing: -0.01em;
+}
+
+/* ===== Neobrutalist interaction helpers (hard offset shadows) ===== */
+
+/* Buttons/chips: press moves toward the shadow, hover lifts away from it. */
+.neo-btn-fx {
+  box-shadow: 4px 4px 0 0 var(--shadow-solid);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+.neo-btn-fx:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 var(--shadow-solid);
+}
+.neo-btn-fx:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--shadow-solid);
+}
+.neo-btn-fx:disabled {
+  transform: none;
+  box-shadow: 4px 4px 0 0 var(--shadow-solid);
+}
+
+/* Cards: solid resting shadow; .neo-hover adds the springy Lapi lift. */
+.neo-card-fx {
+  box-shadow: 5px 5px 0 0 var(--shadow-solid);
+  transition:
+    transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    background-color 0.2s ease;
+}
+.neo-card-fx.neo-hover:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 0 var(--shadow-solid);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neo-btn-fx,
+  .neo-card-fx {
+    transition: box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+  .neo-btn-fx:hover,
+  .neo-btn-fx:active,
+  .neo-card-fx.neo-hover:hover {
+    transform: none;
+  }
 }
 
 /* react-colorful overrides */

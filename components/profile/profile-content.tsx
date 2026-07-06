@@ -122,7 +122,7 @@ const ProfileContent = () => {
 	return (
 		<div className="mx-auto w-full max-w-[700] p-[24]">
 			{/* Profile Header */}
-			<div className="mb-[24] flex items-center gap-[16] rounded-xl bg-primary p-[24] text-white">
+			<div className="mb-[24] flex items-center gap-[16] rounded-xl border-2 border-lines bg-primary p-[24] text-white shadow-[5px_5px_0_0_var(--shadow-solid)]">
 				<Avatar className="size-[64] shrink-0">
 					{user_profile.image && <AvatarImage src={user_profile.image} alt={display_name} />}
 					<AvatarFallback className="bg-white/20 text-white !text-h-lg font-bold">{getInitials(display_name)}</AvatarFallback>
@@ -142,7 +142,7 @@ const ProfileContent = () => {
 				</div>
 				<div className="grid grid-cols-2 gap-[12] md:grid-cols-3">
 					{stats.map((stat) => (
-						<div key={stat.label} className="rounded-lg border border-lines bg-foreground p-[16] text-center">
+						<div key={stat.label} className="rounded-xl border-2 border-lines bg-foreground p-[16] text-center shadow-[3px_3px_0_0_var(--shadow-solid)]">
 							<div className={`!text-h-xl font-bold ${stat.color}`}>{stat.value}</div>
 							<div className="!text-b-sm text-medium-grey">{stat.label}</div>
 						</div>
@@ -155,7 +155,7 @@ const ProfileContent = () => {
 			{/* Forms Row */}
 			<div className="grid grid-cols-1 gap-[24] md:grid-cols-2">
 				{/* Edit Profile Form */}
-				<div className="rounded-lg border border-lines bg-foreground p-[20]">
+				<div className="rounded-xl border-2 border-lines bg-foreground p-[20] shadow-[5px_5px_0_0_var(--shadow-solid)]">
 					<div className="mb-[16] flex items-center gap-[8]">
 						<LuUser size={16} className="text-medium-grey" />
 						<span className="!text-b-sm font-semibold uppercase tracking-wider text-medium-grey">Edit Profile</span>
@@ -187,7 +187,7 @@ const ProfileContent = () => {
 				</div>
 
 				{/* Change Password / OAuth Message */}
-				<div className="rounded-lg border border-lines bg-foreground p-[20]">
+				<div className="rounded-xl border-2 border-lines bg-foreground p-[20] shadow-[5px_5px_0_0_var(--shadow-solid)]">
 					<div className="mb-[16] flex items-center gap-[8]">
 						<LuLock size={16} className="text-medium-grey" />
 						<span className="!text-b-sm font-semibold uppercase tracking-wider text-medium-grey">Change Password</span>

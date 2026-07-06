@@ -68,7 +68,7 @@ const QuickAddSubtask = ({ board_id, column_id, task_id }: Props) => {
 	};
 
 	return (
-		<div className="bg-background rounded-md px-[12] py-[12] flex items-center gap-[8]">
+		<div className="bg-card border-2 border-lines rounded-md px-[12] py-[12] flex items-center gap-[8]">
 			<input
 				ref={input_ref}
 				type="text"

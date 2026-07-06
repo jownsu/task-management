@@ -64,9 +64,9 @@ const SortableBoardLink = ({ board, index, is_active, disabled }: Props) => {
 		<div
 			ref={setElement}
 			className={cn(
-				"flex items-center h-[48] pl-[16] rounded-r-full text-medium-grey !text-h-md group",
-				!isDragging && is_active && "bg-primary text-white",
-				!isDragging && !is_active && "hover:bg-primary/10 hover:text-primary dark:hover:bg-white",
+				"flex items-center h-[44] px-[12] gap-[2] rounded-md text-medium-grey !text-h-md group transition-all",
+				!isDragging && is_active && "bg-primary text-primary-foreground border-2 border-lines shadow-[3px_3px_0_0_var(--shadow-solid)]",
+				!isDragging && !is_active && "hover:bg-accent hover:text-card-foreground",
 				isDragging && "border-dashed border-2 border-primary !bg-transparent",
 				disabled && "opacity-50 pointer-events-none"
 			)}
@@ -75,8 +75,8 @@ const SortableBoardLink = ({ board, index, is_active, disabled }: Props) => {
 				ref={handle_ref}
 				type="button"
 				className={cn(
-					"cursor-grab touch-none -translate-x-0.5 duration-200",
-					is_active ? "text-white/70" : "text-primary",
+					"cursor-grab touch-none duration-200",
+					is_active ? "text-primary-foreground/70" : "text-medium-grey/40 group-hover:text-medium-grey",
 					isDragging && "opacity-0",
 					disabled && "cursor-not-allowed"
 				)}

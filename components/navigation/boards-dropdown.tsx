@@ -45,7 +45,7 @@ const BoardsDropdown = () => {
 				<FaChevronDown className="text-primary size-[12] group-data-[state=open]:-rotate-180 duration-200" />
 			</SheetTrigger>
 			<SheetContent side="top" className="pt-[80] px-[65]">
-				<div className="bg-foreground w-full mx-auto rounded-lg">
+				<div className="bg-foreground w-full mx-auto rounded-xl border-2 border-lines">
 					<VisuallyHidden>
 						<SheetTitle>Boards List</SheetTitle>
 					</VisuallyHidden>

@@ -142,7 +142,7 @@ const ColumnList = () => {
 
 	return (
 		<DragDropProvider onDragStart={handleDragStart} onDragOver={handleDragOver} onDragEnd={handleDragEnd}>
-			<div className="h-full flex gap-[24] overflow-x-auto pb-[8]">
+			<div className="h-full flex gap-[24] overflow-x-auto pl-[6] pr-[12] pt-[6] pb-[14]">
 				{columns.map((column) => (
 					<ColumnItem key={column.id} column={column} is_reordering={is_reordering} />
 				))}

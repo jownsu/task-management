@@ -5,17 +5,22 @@ import type { Metadata } from "next";
 import Providers from "@/components/providers";
 
 /* PLUGINS */
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 
 /* STYLES */
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+const jakarta = Inter({
 	variable: "--font-jakarta",
+	subsets: ["latin"]
+});
+
+const spaceGrotesk = Space_Grotesk({
+	variable: "--font-space-grotesk",
 	subsets: ["latin"],
-	weight: ["200", "300", "400", "500", "600", "700"]
+	weight: ["500", "600", "700"]
 });
 
 export const metadata: Metadata = {
@@ -31,7 +36,7 @@ export default function RootLayout({
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<body
-				className={`${jakarta.variable} bg-background flex flex-col gap-[16] min-h-screen`}
+				className={`${jakarta.variable} ${spaceGrotesk.variable} bg-background flex flex-col gap-[16] min-h-screen`}
 			>
 				<NuqsAdapter>
 					<Providers>

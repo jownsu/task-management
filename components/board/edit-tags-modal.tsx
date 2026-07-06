@@ -41,7 +41,7 @@ const edit_tags_form_schema = z.object({
 	tags: z.array(z.object({
 		id: z.string().optional(),
 		name: z.string().min(1, "Can't be empty").max(MAX_TAG_NAME_LENGTH, `Must be ${MAX_TAG_NAME_LENGTH} characters or less`),
-		color: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Invalid hex color").default("#635FC7"),
+		color: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Invalid hex color").default("#6C5CE7"),
 		is_new: z.boolean().default(false).optional()
 	})).max(MAX_BOARD_TAGS, `You can only have up to ${MAX_BOARD_TAGS} tags`)
 });

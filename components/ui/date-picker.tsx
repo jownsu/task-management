@@ -75,7 +75,7 @@ function DatePicker({ value, onChange, placeholder = "Pick a date", disabled, di
 						disabled={disabled}
 						aria-invalid={!!error}
 						className={cn(
-							"border-lines flex h-[40] w-full min-w-0 items-center gap-[8] rounded-md border bg-transparent px-[16] !text-b-lg shadow-xs outline-none transition-[color,box-shadow] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
+							"border-lines flex h-[40] w-full min-w-0 items-center gap-[8] rounded-md border-2 bg-transparent px-[16] !text-b-lg shadow-xs outline-none transition-[color,box-shadow] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
 							"focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]",
 							"aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
 							!value && "text-black/25 dark:text-white/25"
@@ -96,7 +96,7 @@ function DatePicker({ value, onChange, placeholder = "Pick a date", disabled, di
 						)}
 					</button>
 				</PopoverTrigger>
-				<PopoverContent className="bg-foreground border-lines z-[210] w-auto p-0" align="start">
+				<PopoverContent className="bg-foreground border-2 border-lines z-[210] w-auto p-0" align="start">
 					<Calendar mode="single" selected={selected_date} onSelect={handleSelect} defaultMonth={selected_date} captionLayout="dropdown" startMonth={start_month} endMonth={end_month} disabled={disable_past ? { before: today } : undefined} autoFocus />
 				</PopoverContent>
 			</Popover>

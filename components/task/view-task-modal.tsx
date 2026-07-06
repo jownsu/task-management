@@ -228,7 +228,7 @@ const ViewTaskModal = () => {
 										{subtasks.map((subtask, index) => (
 											<SortableSubtaskField key={subtask.id} id={subtask.id} index={index} disabled={is_updating_subtask || is_reordering || is_marking_all}>
 												<label
-													className={cn("px-[12] py-[16] bg-background flex gap-[16] cursor-pointer flex-1 min-w-0", { "pointer-events-none opacity-50": is_updating_subtask || is_reordering || is_marking_all })}
+													className={cn("px-[12] py-[16] bg-card border-2 border-lines rounded-md flex gap-[16] cursor-pointer flex-1 min-w-0", { "pointer-events-none opacity-50": is_updating_subtask || is_reordering || is_marking_all })}
 													tabIndex={0}
 													aria-label={subtask.title}
 													onClick={(event) => {
@@ -261,11 +261,11 @@ const ViewTaskModal = () => {
 											if (!subtask) return null;
 
 											return (
-												<div className="flex items-center rounded-md bg-foreground drop-shadow-md">
+												<div className="flex items-center rounded-md bg-foreground border-2 border-lines shadow-[3px_3px_0_0_var(--shadow-solid)]">
 													<span className="text-primary -translate-x-0.5">
 														<MdDragIndicator size={16} />
 													</span>
-													<div className="px-[12] py-[16] bg-background flex gap-[16] flex-1 min-w-0">
+													<div className="px-[12] py-[16] bg-card border-2 border-lines rounded-md flex gap-[16] flex-1 min-w-0">
 														<Checkbox checked={subtask.isCompleted} />
 														<span
 															className={cn("t-[12] font-bold dark:text-white min-w-0 break-words", {

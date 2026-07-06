@@ -68,7 +68,7 @@ const DangerZone = () => {
 	return (
 		<>
 			{/* Danger Zone Section */}
-			<div className="mt-[24] rounded-lg border border-destructive/50 bg-foreground p-[20]">
+			<div className="mt-[24] rounded-xl border-2 border-destructive bg-foreground p-[20] shadow-[5px_5px_0_0_var(--shadow-solid)]">
 				<div className="mb-[16] flex items-center gap-[8]">
 					<LuTriangleAlert size={16} className="text-destructive" />
 					<span className="!text-b-sm font-semibold uppercase tracking-wider text-destructive">Danger Zone</span>
@@ -93,7 +93,7 @@ const DangerZone = () => {
 					<div className="flex flex-col gap-[16]">
 						<div>
 							<p className="!text-b-sm mb-[8] text-medium-grey">
-								Type <span className="font-bold text-foreground-inverted">{CONFIRMATION_PHRASE}</span> to confirm.
+								Type <span className="font-bold text-card-foreground">{CONFIRMATION_PHRASE}</span> to confirm.
 							</p>
 							<Input value={phrase} onChange={(e) => setPhrase(e.target.value)} placeholder="Type the phrase to confirm" disabled={isPending} />
 						</div>
