@@ -15,26 +15,38 @@ import { Checkbox } from "@/components/ui/checkbox";
 /* HOOKS */
 import { useFilterParams } from "@/hooks/use-filter-params";
 
+/* MUTATIONS */
+import { useToggleColumnVisibility } from "@/hooks/mutations/column.mutation";
+
 /* QUERIES */
 import { useGetTaskManagementBoard } from "@/hooks/queries/task-management-board.query";
 
 /* ICONS */
-import { MdSearch, MdFilterList, MdClose } from "react-icons/md";
+import { MdSearch, MdFilterList, MdClose, MdVisibilityOff, MdUndo } from "react-icons/md";
 
 /* UTILITIES */
 import { cn } from "@/lib/utils";
 
 /**
- * DOCU: Renders the filter bar with search input, completion filter, tag filter, and clear button. <br>
+ * DOCU: Renders the filter bar with search input, tag filter, hidden columns popover, and clear button. <br>
  * Triggered: When the board page renders above the column list. <br>
- * Last Updated: May 21, 2026
+ * Last Updated: August 10, 2026
  * @author Jhones
  */
 const FilterBar = () => {
 	const { board_id } = useParams() as { board_id: string };
 	const { board } = useGetTaskManagementBoard(board_id);
 
+	const [selected_column_ids, setSelectedColumnIds] = useState<string[]>([]);
+
+	const { toggleColumnVisibility, isPending: is_restoring } = useToggleColumnVisibility({
+		onSuccess: () => setSelectedColumnIds([])
+	});
+
 	const { search_query, selected_tag_ids, setSearchQuery, toggleTagFilter, clearFilters, is_filters_active } = useFilterParams();
+
+	const hidden_columns = board?.hidden_columns || [];
+	const is_all_columns_selected = hidden_columns.length > 0 && selected_column_ids.length === hidden_columns.length;
 
 	const [local_search, setLocalSearch] = useState(search_query);
 
@@ -64,6 +76,38 @@ const FilterBar = () => {
 			setLocalSearch("");
 		}
 	}, [search_query, setLocalSearch]);
+
+	/**
+	 * DOCU: Adds or removes a hidden column from the restore selection. <br>
+	 * Triggered: When a row in the hidden columns popover is clicked. <br>
+	 * Last Updated: August 10, 2026
+	 * @author Jhones
+	 */
+	const toggleColumnSelection = (column_id: string) => {
+		setSelectedColumnIds((prev) => (prev.includes(column_id) ? prev.filter((id) => id !== column_id) : [...prev, column_id]));
+	};
+
+	/**
+	 * DOCU: Selects every hidden column, or clears the selection when all are already selected. <br>
+	 * Triggered: When the "Select all" checkbox in the hidden columns popover is clicked. <br>
+	 * Last Updated: August 10, 2026
+	 * @author Jhones
+	 */
+	const toggleSelectAllColumns = () => {
+		setSelectedColumnIds(is_all_columns_selected ? [] : hidden_columns.map((column) => column.id));
+	};
+
+	/**
+	 * DOCU: Restores every selected hidden column back onto the board in one request. <br>
+	 * Triggered: On click of the restore button in the hidden columns popover. <br>
+	 * Last Updated: August 10, 2026
+	 * @author Jhones
+	 */
+	const restoreSelectedColumns = () => {
+		if (!selected_column_ids.length || is_restoring) return;
+
+		toggleColumnVisibility({ board_id, column_ids: selected_column_ids, is_hidden: false });
+	};
 
 	return (
 		<div className="flex flex-wrap items-center gap-[12] mb-[24]">
@@ -107,6 +151,57 @@ const FilterBar = () => {
 								</label>
 							))}
 						</div>
+					</PopoverContent>
+				</Popover>
+			)}
+
+			{/* Hidden Columns */}
+			{hidden_columns.length > 0 && (
+				<Popover onOpenChange={(is_open) => !is_open && setSelectedColumnIds([])}>
+					<PopoverTrigger asChild>
+						<Button variant="secondary" size="default" className="gap-[8]">
+							<MdVisibilityOff className="size-[16]" />
+							Hidden
+							<span className="bg-primary text-white rounded-full size-[20] flex items-center justify-center t-[11]">
+								{hidden_columns.length}
+							</span>
+						</Button>
+					</PopoverTrigger>
+					<PopoverContent align="start" className="w-[260] p-[12] bg-foreground border-2 border-lines shadow-lg">
+						<div className="flex items-center justify-between gap-[12] mb-[12]">
+							<p className="text-h-sm text-medium-grey">Hidden Columns</p>
+							{hidden_columns.length > 1 && (
+								<label className={cn("flex items-center gap-[8] cursor-pointer text-b-sm text-medium-grey", is_restoring && "cursor-not-allowed opacity-50")}>
+									<Checkbox checked={is_all_columns_selected} disabled={is_restoring} onCheckedChange={toggleSelectAllColumns} />
+									Select all
+								</label>
+							)}
+						</div>
+
+						<div className="flex flex-col gap-[8] max-h-[200] overflow-y-auto">
+							{hidden_columns.map((column) => (
+								<label key={column.id} className={cn("flex items-center gap-[10] cursor-pointer hover:bg-accent transition-colors rounded-md px-[8] py-[6]", is_restoring && "cursor-not-allowed opacity-50 hover:bg-transparent")}>
+									<Checkbox
+										checked={selected_column_ids.includes(column.id)}
+										disabled={is_restoring}
+										onCheckedChange={() => toggleColumnSelection(column.id)}
+									/>
+									<span className="size-[10] rounded-full shrink-0" style={{ backgroundColor: column.theme }}></span>
+									<span className="text-b-lg truncate">{column.name}</span>
+								</label>
+							))}
+						</div>
+
+						<Button
+							variant="secondary"
+							size="sm"
+							disabled={is_restoring || !selected_column_ids.length}
+							onClick={restoreSelectedColumns}
+							className="gap-[6] w-full mt-[12]"
+						>
+							<MdUndo className="size-[16]" />
+							{is_restoring ? "Restoring..." : `Restore${selected_column_ids.length ? ` (${selected_column_ids.length})` : ""}`}
+						</Button>
 					</PopoverContent>
 				</Popover>
 			)}

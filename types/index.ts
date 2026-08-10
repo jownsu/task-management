@@ -15,6 +15,7 @@ export interface CallbackResponse<T = unknown> {
 
 export type Board = Pick<PrismaBoard, "id" | "name" | "columnOrder" | "habitOrder" | "type"> & {
 	columns?: Column[];
+	hidden_columns?: HiddenColumn[];
 	habits?: Habit[];
 	tags?: Tag[];
 };
@@ -22,6 +23,9 @@ export type Board = Pick<PrismaBoard, "id" | "name" | "columnOrder" | "habitOrde
 export type Column = Pick<PrismaColumn, "id" | "name" | "theme" | "taskOrder"> & {
 	tasks?: Task[];
 };
+
+/* Hidden columns are returned without their tasks — just enough to list and restore them. */
+export type HiddenColumn = Pick<PrismaColumn, "id" | "name" | "theme">;
 
 export type Habit = Pick<PrismaHabit, "id" | "name" | "description" | "theme" | "goal" | "maxConsecutiveSkips"> & { deadline: string | null };
 
