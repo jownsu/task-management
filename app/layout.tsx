@@ -36,7 +36,7 @@ export default function RootLayout({
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<body
-				className={`${jakarta.variable} ${spaceGrotesk.variable} bg-background flex flex-col gap-[16] min-h-screen`}
+				className={`${jakarta.variable} ${spaceGrotesk.variable} bg-background flex flex-col min-h-screen`}
 			>
 				<NuqsAdapter>
 					<Providers>

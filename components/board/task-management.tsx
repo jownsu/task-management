@@ -13,12 +13,12 @@ import DeleteTaskModal from "@/components/task/delete-task-modal";
 /**
  * DOCU: Renders the task management (kanban) board view with column list, filter bar, and all task/board modals. <br>
  * Triggered: On the board detail page when board.type is TASK_MANAGEMENT. <br>
- * Last Updated: April 18, 2026
+ * Last Updated: August 11, 2026
  * @author Jhones
  */
 const TaskManagement = () => {
 	return (
-		<div className="p-[24] relative flex flex-col h-full">
+		<div className="p-[24] relative flex flex-col flex-1 min-h-0">
 			<FilterBar />
 			<ColumnList />
 

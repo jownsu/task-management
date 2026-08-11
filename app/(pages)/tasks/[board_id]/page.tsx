@@ -18,7 +18,7 @@ interface Props {
 /**
  * DOCU: Task-management board detail page. <br>
  * Triggered: On navigation to /tasks/[board_id]. <br>
- * Last Updated: April 18, 2026
+ * Last Updated: August 11, 2026
  * @author Jhones
  */
 const TaskManagementPage = async ({ params }: Props) => {
@@ -29,7 +29,7 @@ const TaskManagementPage = async ({ params }: Props) => {
 		<HydrationBoundary state={dehydrated_state}>
 			<Navbar />
 
-			<MainContainer>
+			<MainContainer className="flex h-dvh flex-col overflow-hidden">
 				<TaskManagement />
 			</MainContainer>
 		</HydrationBoundary>

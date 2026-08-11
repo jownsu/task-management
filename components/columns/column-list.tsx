@@ -147,7 +147,7 @@ const ColumnList = () => {
 
 	return (
 		<DragDropProvider onDragStart={handleDragStart} onDragOver={handleDragOver} onDragEnd={handleDragEnd}>
-			<div className="h-full flex gap-[24] overflow-x-auto pl-[6] pr-[12] pt-[6] pb-[14]">
+			<div className="flex-1 min-h-0 flex gap-[24] overflow-auto pl-[6] pr-[12] pt-[6] pb-[14]">
 				{columns.map((column) => (
 					<ColumnItem
 						key={column.id}
