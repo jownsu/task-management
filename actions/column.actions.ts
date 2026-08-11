@@ -101,5 +101,10 @@ export const toggleColumnVisibilityAction = authActionClient
 			data: { isHidden: parsedInput.is_hidden }
 		});
 
+		/* Nothing matched — wrong board, or the columns were deleted elsewhere. Fail loudly instead of toasting success. */
+		if (!count) {
+			throw new Error("Column not found.");
+		}
+
 		return { count };
 	});

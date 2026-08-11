@@ -34,7 +34,8 @@ export function sortByIdOrder<T extends { id: string }>(items: T[], order_ids: s
  * @author Jhones
  */
 export function mergeHiddenIntoOrder(visible_order: string[], previous_order: string[], hidden_ids: string[]): string[] {
-	const merged = [...visible_order];
+	/* A stale edit-board payload can carry a hidden column's id — drop it first so the splice below can't duplicate it. */
+	const merged = visible_order.filter((id) => !hidden_ids.includes(id));
 
 	previous_order.forEach((id, index) => {
 		if (hidden_ids.includes(id)) {

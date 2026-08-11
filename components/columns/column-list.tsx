@@ -127,7 +127,8 @@ const ColumnList = () => {
 		});
 	};
 
-	if(!columns.length){
+	/* Every column hidden is not an empty board — keep the strip so the "Hidden (N)" restore popover isn't the only clue. */
+	if(!columns.length && !board?.hidden_columns?.length){
 		return <EmptyBoard />;
 	}
 
