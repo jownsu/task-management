@@ -18,6 +18,7 @@ import { move } from "@dnd-kit/helpers";
 
 /* MUTATIONS */
 import { useReorderTask } from "@/hooks/mutations/task.mutation";
+import { useToggleColumnVisibility } from "@/hooks/mutations/column.mutation";
 
 /* QUERIES */
 import { useGetTaskManagementBoard } from "@/hooks/queries/task-management-board.query";
@@ -30,6 +31,9 @@ const ColumnList = () => {
 	const { board_id } = useParams() as { board_id: string };
 	const { board } = useGetTaskManagementBoard(board_id);
 	const { reorderTask, isPending: is_reordering } = useReorderTask();
+	/* Owned here so the column being hidden can be told apart from the rest while the request is in flight. */
+	const { toggleColumnVisibility, isPending: is_hiding, variables: hiding_payload } = useToggleColumnVisibility();
+	const hiding_column_id = is_hiding ? hiding_payload?.column_ids[0] : undefined;
 	const [columns, setColumns] = useState<Column[]>(board?.columns || []);
 	const columns_snapshot_ref = useRef<Column[]>([]);
 
@@ -123,7 +127,8 @@ const ColumnList = () => {
 		});
 	};
 
-	if(!columns.length){
+	/* Every column hidden is not an empty board — keep the strip so the "Hidden (N)" restore popover isn't the only clue. */
+	if(!columns.length && !board?.hidden_columns?.length){
 		return <EmptyBoard />;
 	}
 
@@ -144,7 +149,13 @@ const ColumnList = () => {
 		<DragDropProvider onDragStart={handleDragStart} onDragOver={handleDragOver} onDragEnd={handleDragEnd}>
 			<div className="h-full flex gap-[24] overflow-x-auto pl-[6] pr-[12] pt-[6] pb-[14]">
 				{columns.map((column) => (
-					<ColumnItem key={column.id} column={column} is_reordering={is_reordering} />
+					<ColumnItem
+						key={column.id}
+						column={column}
+						is_reordering={is_reordering}
+						is_hide_pending={hiding_column_id === column.id}
+						onHide={() => toggleColumnVisibility({ board_id, column_ids: [column.id], is_hidden: true })}
+					/>
 				))}
 				<CreateColumnItem />
 			</div>

@@ -1,11 +1,11 @@
 /* ACTIONS */
-import { createColumnAction, deleteColumnAction } from "@/actions/column.actions";
+import { createColumnAction, deleteColumnAction, toggleColumnVisibilityAction } from "@/actions/column.actions";
 
 /* UTILITIES */
 import { executeAction } from "@/lib/execute-action";
 
 /* SCHEMA */
-import { AddColumnSchema, DeleteColumnSchemaType } from "@/schema/column-schema";
+import { AddColumnSchema, DeleteColumnSchemaType, ToggleColumnVisibilitySchema } from "@/schema/column-schema";
 
 /* TYPES */
 import { Board, CallbackResponse, Column } from "@/types";
@@ -79,4 +79,33 @@ export const useDeleteColumn = (callback?: CallbackResponse) => {
 	});
 
 	return { deleteColumn, ...rest };
+};
+
+/**
+ * DOCU: Will hide the selected columns from the board, or restore hidden ones. <br>
+ * Triggered: On "Hide column" from the column menu, or on restore from the hidden columns popover. <br>
+ * Last Updated: August 10, 2026
+ * @author Jhones
+ */
+export const useToggleColumnVisibility = (callback?: CallbackResponse) => {
+	const queryClient = useQueryClient();
+
+	const { mutate: toggleColumnVisibility, ...rest } = useMutation({
+		mutationFn: (payload: ToggleColumnVisibilitySchema) => executeAction(toggleColumnVisibilityAction(payload)),
+		/* Awaited so isPending stays true until the board has refetched — otherwise the controls re-enable against stale columns. */
+		onSuccess: async (_, payload) => {
+			/* Restoring needs the columns' tasks, which the client never received — refetch instead of patching the cache. */
+			await queryClient.invalidateQueries({ queryKey: [...CACHE_KEY_TASK_MANAGEMENT_BOARD, payload.board_id] });
+
+			const label = payload.column_ids.length > 1 ? `${payload.column_ids.length} columns` : "Column";
+
+			toast.success(payload.is_hidden ? `${label} hidden.` : `${label} restored.`);
+			callback?.onSuccess?.();
+		},
+		onError: () => {
+			toast.error("Something went wrong. Please try again.");
+		}
+	});
+
+	return { toggleColumnVisibility, ...rest };
 };

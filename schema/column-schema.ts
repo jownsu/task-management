@@ -14,6 +14,13 @@ export const delete_column_schema = z.object({
 	column_id: z.string()
 });
 
+export const toggle_column_visibility_schema = z.object({
+	board_id: z.string(),
+	column_ids: z.array(z.string()).min(1, "Select at least one column"),
+	is_hidden: z.boolean()
+});
+
 export type AddColumnSchema = z.infer<typeof add_column_schema>;
 export type DeleteColumnSchemaType = z.infer<typeof delete_column_schema>;
+export type ToggleColumnVisibilitySchema = z.infer<typeof toggle_column_visibility_schema>;
 

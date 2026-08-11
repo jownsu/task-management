@@ -3,7 +3,7 @@
 /* UTILITIES */
 import prisma from "@/lib/prisma";
 import { authActionClient } from "@/lib/safe-action";
-import { sortByIdOrder } from "@/lib/helpers";
+import { mergeHiddenIntoOrder, sortByIdOrder } from "@/lib/helpers";
 
 /* SCHEMA */
 import { edit_board_schema } from "@/schema/board-schema";
@@ -12,9 +12,9 @@ import { edit_board_schema } from "@/schema/board-schema";
 import { Board } from "@/types";
 
 /**
- * DOCU: Edits a task-management board and its columns and tags for the current user. <br>
+ * DOCU: Edits a task-management board and its visible columns and tags for the current user, leaving hidden columns and their tasks untouched. <br>
  * Triggered: On submission of edit board form for a TASK_MANAGEMENT board. <br>
- * Last Updated: April 18, 2026
+ * Last Updated: August 10, 2026
  * @author Jhones
  */
 export const editTaskManagementBoard = authActionClient
@@ -25,10 +25,13 @@ export const editTaskManagementBoard = authActionClient
 		/* Get existing column IDs to determine which ones to delete */
 		const existing_columns = await prisma.column.findMany({
 			where: { boardId: id },
-			select: { id: true }
+			select: { id: true, name: true, theme: true, isHidden: true }
 		});
 
-		const existing_column_ids = existing_columns.map((column) => column.id);
+		/* Hidden columns are absent from the edit form — diffing against them would delete them along with their tasks. */
+		const hidden_columns = existing_columns.filter((column) => column.isHidden);
+		const hidden_column_ids = hidden_columns.map((column) => column.id);
+		const existing_column_ids = existing_columns.filter((column) => !column.isHidden).map((column) => column.id);
 		const payload_column_ids = columns.filter((column) => column.id && !column.is_new).map((column) => column.id!);
 		const columns_to_delete = existing_column_ids.filter((column_id) => !payload_column_ids.includes(column_id));
 
@@ -89,13 +92,22 @@ export const editTaskManagementBoard = authActionClient
 				}
 			}
 
-			/* Update board name and column order, return full board with columns + tags */
+			/* Splice hidden columns back into the order at their previous index so unhiding restores their position */
+			const { columnOrder: previous_order } = await tx.board.findUniqueOrThrow({
+				where: { id },
+				select: { columnOrder: true }
+			});
+
+			const updated_column_order = mergeHiddenIntoOrder(column_ids, previous_order, hidden_column_ids);
+
+			/* Update board name and column order, return visible columns + tags */
 			return tx.board.update({
 				where: { id, userId: ctx.userId },
-				data: { name, columnOrder: column_ids },
+				data: { name, columnOrder: updated_column_order },
 				include: {
 					tags: true,
 					columns: {
+						where: { isHidden: false },
 						include: {
 							tasks: {
 								include: {
@@ -124,6 +136,12 @@ export const editTaskManagementBoard = authActionClient
 				name: tag.name,
 				color: tag.color
 			})),
+			/* Hidden columns aren't editable from this form, so their pre-update name and theme still hold — no re-read needed. */
+			hidden_columns: sortByIdOrder(hidden_columns, board.columnOrder).map((column) => ({
+				id: column.id,
+				name: column.name,
+				theme: column.theme
+			})),
 			columns: sortByIdOrder(board.columns, board.columnOrder).map((column) => ({
 				id: column.id,
 				name: column.name,
@@ -151,32 +169,40 @@ export const editTaskManagementBoard = authActionClient
 	});
 
 /**
- * DOCU: Fetches a single task-management board with all its columns, tasks, subtasks, and tags. <br>
+ * DOCU: Fetches a single task-management board with its visible columns, tasks, subtasks, and tags, plus the name-only list of hidden columns. <br>
  * Triggered: When loading a task-management board detail page. <br>
- * Last Updated: April 18, 2026
+ * Last Updated: August 10, 2026
  * @author Jhones
  */
 export async function getTaskManagementBoardById(board_id: string): Promise<Board | null> {
-	const board = await prisma.board.findUnique({
-		where: { id: board_id, type: "TASK_MANAGEMENT" },
-		include: {
-			tags: true,
-			columns: {
-				include: {
-					tasks: {
-						include: {
-							subtasks: true,
-							tags: {
-								include: {
-									tag: true
+	/* Hidden columns are read name-only, in parallel — loading the tasks of a column nobody can see is pure waste. */
+	const [board, hidden_columns] = await Promise.all([
+		prisma.board.findUnique({
+			where: { id: board_id, type: "TASK_MANAGEMENT" },
+			include: {
+				tags: true,
+				columns: {
+					where: { isHidden: false },
+					include: {
+						tasks: {
+							include: {
+								subtasks: true,
+								tags: {
+									include: {
+										tag: true
+									}
 								}
 							}
 						}
 					}
 				}
 			}
-		}
-	});
+		}),
+		prisma.column.findMany({
+			where: { boardId: board_id, isHidden: true },
+			select: { id: true, name: true, theme: true }
+		})
+	]);
 
 	if (!board) return null;
 
@@ -191,6 +217,7 @@ export async function getTaskManagementBoardById(board_id: string): Promise<Boar
 			name: tag.name,
 			color: tag.color
 		})),
+		hidden_columns: sortByIdOrder(hidden_columns, board.columnOrder),
 		columns: sortByIdOrder(board.columns, board.columnOrder).map((column) => ({
 			id: column.id,
 			name: column.name,

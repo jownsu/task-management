@@ -5,7 +5,7 @@ import prisma from "@/lib/prisma";
 import { authActionClient } from "@/lib/safe-action";
 
 /* SCHEMA */
-import { add_column_schema, delete_column_schema } from "@/schema/column-schema";
+import { add_column_schema, delete_column_schema, toggle_column_visibility_schema } from "@/schema/column-schema";
 
 /**
  * DOCU: Creates a new column for a board owned by the current user. <br>
@@ -79,4 +79,32 @@ export const deleteColumnAction = authActionClient
 				}
 			});
 		});
+	});
+
+/**
+ * DOCU: Hides or restores one or more columns on a board owned by the current user, leaving their tasks untouched. <br>
+ * Triggered: On "Hide column" from the column menu, or on restore from the hidden columns popover. <br>
+ * Last Updated: August 10, 2026
+ * @author Jhones
+ */
+export const toggleColumnVisibilityAction = authActionClient
+	.schema(toggle_column_visibility_schema)
+	.action(async ({ parsedInput, ctx }) => {
+		const { count } = await prisma.column.updateMany({
+			where: {
+				id: { in: parsedInput.column_ids },
+				board: {
+					id: parsedInput.board_id,
+					userId: ctx.userId
+				}
+			},
+			data: { isHidden: parsedInput.is_hidden }
+		});
+
+		/* Nothing matched — wrong board, or the columns were deleted elsewhere. Fail loudly instead of toasting success. */
+		if (!count) {
+			throw new Error("Column not found.");
+		}
+
+		return { count };
 	});
